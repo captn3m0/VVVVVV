@@ -1,0 +1,12 @@
+# speed: the Tower (about 1300 tiles per frame while it scrolls)
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+shot tower
+log phase tower_idle
+wait 450
+shot tower2

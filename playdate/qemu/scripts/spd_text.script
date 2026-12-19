@@ -1,0 +1,13 @@
+# speed: player level list, a screen full of outlined text
+wait 150
+press a 3
+wait 22
+press down 3
+wait 12
+press a 3
+wait 22
+press a 3
+wait 40
+shot list
+log phase text_list
+wait 300
