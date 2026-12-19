@@ -1,0 +1,7 @@
+name=VVVVVV
+author=Terry Cavanagh (unofficial port)
+description=Unofficial, non-commercial Playdate port of VVVVVV by Terry Cavanagh, built from the open source code.
+bundleID=in.captnemo.vvvvvv
+version=2.5
+buildNumber=1
+imagePath=launcher
