@@ -25,6 +25,11 @@
 #include "Script.h"
 #include "UtilityClass.h"
 #include "Vlogging.h"
+#ifdef VVV_PLAYDATE
+
+bool PD_FpsShown(void);
+void PD_ToggleFps(void);
+#endif
 #include "Alloc.h"
 
 static void updatebuttonmappings(int bind)
@@ -838,6 +843,9 @@ static void menuactionpress(void)
         case 2:
             /* Interact button toggle */
             music.playef(Sound_VIRIDIAN);
+#ifdef VVV_PLAYDATE
+            break;
+#endif
             game.separate_interact = !game.separate_interact;
             game.savestatsandsettings_menu();
             break;
@@ -1081,6 +1089,11 @@ static void menuactionpress(void)
             break;
         case 1:
             //graphic options
+#ifdef VVV_PLAYDATE
+            PD_ToggleFps();
+            music.playef(Sound_VIRIDIAN);
+            break;
+#endif
             music.playef(Sound_VIRIDIAN);
             game.createmenu(Menu::graphicoptions);
             map.nexttowercolour();
@@ -1093,6 +1106,10 @@ static void menuactionpress(void)
             break;
         case 3:
             //gamepad options
+#ifdef VVV_PLAYDATE
+            music.playef(Sound_CRY);
+            break;
+#endif
             music.playef(Sound_VIRIDIAN);
             game.createmenu(Menu::controller);
             map.nexttowercolour();
@@ -2579,6 +2596,16 @@ void titleinput(void)
 
         if (game.currentmenuoption < 0) game.currentmenuoption = game.menuoptions.size()-1;
         if (game.currentmenuoption >= (int) game.menuoptions.size() ) game.currentmenuoption = 0;
+#ifdef VVV_PLAYDATE
+        // Options hidden on a Playdate keep their index: the cursor steps over them
+        for (size_t pd_i = 0; pd_i < game.menuoptions.size() && INBOUNDS_VEC(game.currentmenuoption, game.menuoptions)
+            && game.menuoptions[game.currentmenuoption].text[0] == '\0'; pd_i++)
+        {
+            game.currentmenuoption += game.press_left ? -1 : 1;
+            if (game.currentmenuoption < 0) game.currentmenuoption = game.menuoptions.size()-1;
+            if (game.currentmenuoption >= (int) game.menuoptions.size() ) game.currentmenuoption = 0;
+        }
+#endif
 
         if (game.press_action)
         {

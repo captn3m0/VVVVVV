@@ -166,10 +166,13 @@ void BUTTONGLYPHS_init(void)
         SDL_strlcpy(glyph[i], UTF8_encode(0xEB00+i).bytes, sizeof(glyph[i]));
     }
 
-#if defined(SDL_PLATFORM_ANDROID) || TARGET_OS_IPHONE
+#if defined(SDL_PLATFORM_ANDROID) || TARGET_OS_IPHONE || defined(VVV_PLAYDATE)
     keyboard_is_active = false;
 #else
     keyboard_is_active = !SDL_GetHintBoolean("SteamDeck", false);
+#endif
+#ifdef VVV_PLAYDATE
+    layout = LAYOUT_XBOX;
 #endif
 }
 
@@ -184,7 +187,7 @@ bool BUTTONGLYPHS_keyboard_is_available(void)
         return true;
     }
 
-#if defined(SDL_PLATFORM_ANDROID) || TARGET_OS_IPHONE
+#if defined(SDL_PLATFORM_ANDROID) || TARGET_OS_IPHONE || defined(VVV_PLAYDATE)
     return false;
 #else
     return !SDL_GetHintBoolean("SteamDeck", false);
@@ -285,6 +288,15 @@ const char* BUTTONGLYPHS_sdlbutton_to_glyph(const SDL_GamepadButton button)
         SDL_assert(0 && "Unhandled button!");
         return glyph[GLYPH_UNKNOWN];
     }
+#ifdef VVV_PLAYDATE
+
+    if (button == SDL_GAMEPAD_BUTTON_NORTH
+    || button == SDL_GAMEPAD_BUTTON_EAST
+    || button == SDL_GAMEPAD_BUTTON_WEST)
+    {
+        return glyph[GLYPH_XBOX_B];
+    }
+#endif
 
     return glyph_layout[layout][button];
 }

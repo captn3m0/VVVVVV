@@ -298,6 +298,20 @@ void customlevelclass::getDirectoryData(void)
 bool customlevelclass::getLevelMetaDataAndPlaytestArgs(const std::string& _path, LevelMetaData& _data, CliPlaytestArgs* pt_args)
 {
     unsigned char *uMem;
+#ifdef VVV_PLAYDATE
+    // Metadata is at the top of the file; avoid reading megabytes to list levels
+    extern void FILESYSTEM_loadFilePrefixToMemory(const char* name, unsigned char** mem, size_t* len, size_t max_len);
+    uMem = NULL;
+    if (pt_args == NULL)
+    {
+        FILESYSTEM_loadFilePrefixToMemory(_path.c_str(), &uMem, NULL, 4096);
+        if (uMem != NULL && SDL_strstr((const char*) uMem, "</MetaData>") == NULL)
+        {
+            VVV_free(uMem);
+        }
+    }
+    if (uMem == NULL)
+#endif
     FILESYSTEM_loadFileToMemory(_path.c_str(), &uMem, NULL);
 
     if (uMem == NULL)
@@ -827,7 +841,11 @@ void customlevelclass::settile(
         return;
     }
 
+#ifdef VVV_PLAYDATE
+    contents[idx] = (t < 0 || t > 32767) ? 0 : t;
+#else
     contents[idx] = t;
+#endif
 }
 
 int customlevelclass::gettile(
@@ -1166,7 +1184,12 @@ bool customlevelclass::load(std::string _path)
 
                 if (INBOUNDS_ARR(idx, contents))
                 {
+#ifdef VVV_PLAYDATE
+                    const int v = help.Int(buffer);
+                    contents[idx] = (v < 0 || v > 32767) ? 0 : v;
+#else
                     contents[idx] = help.Int(buffer);
+#endif
                 }
 
                 ++x;

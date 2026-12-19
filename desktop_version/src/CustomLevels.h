@@ -157,7 +157,11 @@ public:
 
     static const int maxwidth = 20, maxheight = 20; //Special; the physical max the engine allows
     static const int numrooms = maxwidth * maxheight;
+#ifdef VVV_PLAYDATE
+    short contents[40 * 30 * numrooms];
+#else
     int contents[40 * 30 * numrooms];
+#endif
     int numtrinkets(void);
     int numcrewmates(void);
     RoomProperty roomproperties[numrooms]; //Maxwidth*maxheight

@@ -318,7 +318,33 @@ bool bidi_should_transform(const bool rtl, const char* text)
     return false;
 }
 
+#ifdef VVV_PLAYDATE
+// bidi_transform needs 8 KB of stack, more than a gameplay frame has on the Playdate OS stack
+extern "C" bool PD_OnSmallStack(void);
+extern "C" void PD_RunDeep(void (*fn)(void*), void* arg);
+struct PdBidiCall { bool rtl; const char* text; const char* result; };
+static const char* pd_bidi_transform(bool rtl, const char* text) __attribute__((noinline));
+static void pd_bidi_deep(void* arg)
+{
+    PdBidiCall* call = static_cast<PdBidiCall*>(arg);
+    call->result = pd_bidi_transform(call->rtl, call->text);
+}
+
 const char* bidi_transform(const bool rtl, const char* text)
+{
+    if (PD_OnSmallStack())
+    {
+        PdBidiCall call = {rtl, text, NULL};
+        PD_RunDeep(pd_bidi_deep, &call);
+        return call.result;
+    }
+    return pd_bidi_transform(rtl, text);
+}
+
+static const char* pd_bidi_transform(const bool rtl, const char* text)
+#else
+const char* bidi_transform(const bool rtl, const char* text)
+#endif
 {
     uint32_t utf32_in[1024];
     int n_codepoints = 0;

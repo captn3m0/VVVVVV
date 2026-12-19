@@ -1761,9 +1761,20 @@ void Graphics::drawmenu(int cr, int cg, int cb, enum Menu::MenuName menu)
         twocol_voptions = n_options - (n_options / 2);
     }
 
+#ifdef VVV_PLAYDATE
+    size_t pd_shown = 0;
+#endif
     for (size_t i = 0; i < game.menuoptions.size(); i++)
     {
         MenuOption& opt = game.menuoptions[i];
+#ifdef VVV_PLAYDATE
+        // Hidden options (empty text) take no row
+        if (opt.text[0] == '\0')
+        {
+            continue;
+        }
+        const size_t pos = pd_shown++;
+#endif
 
         int fr, fg, fb;
         if (opt.active)
@@ -1790,8 +1801,13 @@ void Graphics::drawmenu(int cr, int cg, int cb, enum Menu::MenuName menu)
         }
         else
         {
+#ifdef VVV_PLAYDATE
+            x = pos * game.menuspacing + game.menuxoff;
+            y = 140 + pos * 12 + game.menuyoff;
+#else
             x = i * game.menuspacing + game.menuxoff;
             y = 140 + i * 12 + game.menuyoff;
+#endif
         }
 
         if (menu == Menu::levellist)
@@ -1848,6 +1864,15 @@ void Graphics::drawmenu(int cr, int cg, int cb, enum Menu::MenuName menu)
         else
         {
             SDL_strlcpy(buffer, loc::remove_toupper_escape_chars(opt.text).c_str(), sizeof(buffer));
+#ifdef VVV_PLAYDATE
+            if (!opt.active)
+            {
+                // Grey is white on the 1-bit screen, so mark inactive options with parentheses
+                x -= font::len(opt.print_flags, "(");
+                std::string plain = buffer;
+                SDL_snprintf(buffer, sizeof(buffer), "(%s)", plain.c_str());
+            }
+#endif
         }
 
         font::print(opt.print_flags, x, y, buffer, fr, fg, fb);

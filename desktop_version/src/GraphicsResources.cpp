@@ -12,6 +12,81 @@
 #include "Screen.h"
 #include "XMLUtils.h"
 
+#ifdef VVV_PLAYDATE
+SDL_Texture* PD_LoadImageTexture(const char* filename, int loadtype);
+bool PD_LoadImageVariants(const char* filename, SDL_Texture** colored, SDL_Texture** white, SDL_Texture** grayscale);
+bool PD_LoadSpritesImage(const char* filename, SDL_Texture** texture, SDL_Surface** surface);
+SDL_Surface* PD_LoadSurface(const char* filename);
+void PD_FatalImage(const char* filename);
+SDL_Texture* PD_TextureFromSurface(SDL_Surface* surface, int loadtype);
+
+static SDL_Texture* LoadTextureFromRaw(const char* filename, SDL_Surface* loadedImage, const TextureLoadType loadtype)
+{
+    if (loadedImage == NULL)
+    {
+        return NULL;
+    }
+
+    SDL_Texture* texture = PD_TextureFromSurface(loadedImage, (int) loadtype);
+    if (texture == NULL)
+    {
+        vlog_error("Failed creating texture: %s", filename);
+    }
+
+    return texture;
+}
+
+SDL_Surface* LoadImageSurface(const char* filename)
+{
+    SDL_Surface* surface = PD_LoadSurface(filename);
+
+    if (surface == NULL)
+    {
+        vlog_error("Image not found: %s", filename);
+        SDL_assert(0 && "Image not found! See stderr.");
+    }
+
+    return surface;
+}
+
+SDL_Texture* LoadImage(const char *filename, const TextureLoadType loadtype)
+{
+    SDL_Texture* texture = PD_LoadImageTexture(filename, (int) loadtype);
+
+    if (texture == NULL)
+    {
+        vlog_error("Image not found: %s", filename);
+        SDL_assert(0 && "Image not found! See stderr.");
+    }
+
+    return texture;
+}
+
+static SDL_Texture* LoadImage(const char* filename)
+{
+    return LoadImage(filename, TEX_COLOR);
+}
+
+/* Any unneeded variants can be NULL */
+static void LoadVariants(const char* filename, SDL_Texture** colored, SDL_Texture** white, SDL_Texture** grayscale)
+{
+    if (!PD_LoadImageVariants(filename, colored, white, grayscale))
+    {
+        vlog_error("Image not found: %s", filename);
+        SDL_assert(0 && "Image not found! See stderr.");
+    }
+}
+
+/* The pointers `texture` and `surface` cannot be NULL */
+static void LoadSprites(const char* filename, SDL_Texture** texture, SDL_Surface** surface)
+{
+    if (!PD_LoadSpritesImage(filename, texture, surface))
+    {
+        vlog_error("Image not found: %s", filename);
+        PD_FatalImage(filename);
+    }
+}
+#else
 // Used to load PNG data
 extern "C"
 {
@@ -271,6 +346,7 @@ static void LoadSprites(const char* filename, SDL_Texture** texture, SDL_Surface
     VVV_free(data);
 }
 
+#endif
 static void LoadSpritesTranslation(
     const char* filename,
     tinyxml2::XMLDocument* mask,
@@ -298,6 +374,14 @@ static void LoadSpritesTranslation(
     }
 
     SDL_Surface* translated;
+#ifdef VVV_PLAYDATE
+    translated = LoadImageSurface(filename);
+    if (translated == NULL)
+    {
+        VVV_freefunc(SDL_DestroySurface, working);
+        return;
+    }
+#else
     {
         unsigned char* data;
         SDL_Surface* loaded_image = LoadImageRaw(filename, &data);
@@ -306,6 +390,7 @@ static void LoadSpritesTranslation(
         VVV_freefunc(SDL_DestroySurface, loaded_image);
         VVV_free(data);
     }
+#endif
     SDL_SetSurfaceBlendMode(translated, SDL_BLENDMODE_NONE);
 
     tinyxml2::XMLHandle hMask(mask);
@@ -509,6 +594,19 @@ void GraphicsResources::destroy(void)
     VVV_freefunc(SDL_DestroySurface, im_flipsprites_surf);
 }
 
+#ifdef VVV_PLAYDATE
+bool SaveImage(const SDL_Surface* surface, const char* filename)
+{
+    (void) surface;
+    (void) filename;
+    return false;
+}
+
+bool SaveScreenshot(void)
+{
+    return false;
+}
+#else
 bool SaveImage(const SDL_Surface* surface, const char* filename)
 {
     unsigned char* out;
@@ -601,3 +699,4 @@ bool SaveScreenshot(void)
     vlog_info("Saved screenshot %s", name);
     return true;
 }
+#endif

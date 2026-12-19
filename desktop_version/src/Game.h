@@ -214,6 +214,9 @@ public:
     void returnmenu(void);
     void returntomenu(enum Menu::MenuName t);
     void  createmenu(enum Menu::MenuName t, bool samemenu = false);
+#ifdef VVV_PLAYDATE
+    void  pd_createmenu(enum Menu::MenuName t, bool samemenu) __attribute__((noinline));
+#endif
     bool can_unlock_ndm(void);
     void unlock_ndm(void);
 

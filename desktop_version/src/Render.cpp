@@ -27,6 +27,10 @@
 #include "Script.h"
 #include "UtilityClass.h"
 #include "VFormat.h"
+#ifdef VVV_PLAYDATE
+
+bool PD_FpsShown(void);
+#endif
 
 static int tr;
 static int tg;
@@ -363,6 +367,11 @@ static void menurender(void)
             font::print_wrap(PR_CEN, -1, 65, loc::gettext("Adjust various gameplay settings."), tr, tg, tb);
             break;
         case 1:
+#ifdef VVV_PLAYDATE
+            font::print(PR_2X | PR_CEN, -1, 30, "FPS Counter", tr, tg, tb);
+            font::print_wrap(PR_CEN, -1, 65, PD_FpsShown() ? "Shown in the top left corner." : "Hidden.", tr, tg, tb);
+            break;
+#endif
             font::print(PR_2X | PR_CEN, -1, 30, loc::gettext("Graphics Options"), tr, tg, tb);
             font::print_wrap(PR_CEN, -1, 65, loc::gettext("Adjust screen settings."), tr, tg, tb);
             break;
@@ -1306,7 +1315,11 @@ static void menurender(void)
             font::print(PR_2X | PR_CEN, -1, 30, loc::gettext("Text Outline"), tr, tg, tb);
             int next_y = font::print_wrap(PR_CEN, -1, 65, loc::gettext("Disables outline on game text."), tr, tg, tb);
 
+#ifdef VVV_PLAYDATE
+            graphics.fill_rect(0, next_y-4, 320, 16, 64, 64, 64);
+#else
             graphics.fill_rect(0, next_y-4, 320, 16, tr, tg, tb);
+#endif
 
             if (!graphics.notextoutline)
             {

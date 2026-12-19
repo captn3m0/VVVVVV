@@ -2,7 +2,11 @@
 #include "Music.h"
 
 #include <SDL3/SDL.h>
+#ifdef VVV_PLAYDATE
+#include "pd_music.h"
+#else
 #include <FAudio.h>
+#endif
 
 #include "Alloc.h"
 #include "BinaryBlob.h"
@@ -17,6 +21,7 @@
 
 #include <vector>
 
+#ifndef VVV_PLAYDATE
 /* stb_vorbis */
 
 #define malloc SDL_malloc
@@ -77,6 +82,7 @@
 #include <stb_vorbis.h>
 
 /* End stb_vorbis include */
+#endif
 
 #define VVV_MAX_VOLUME 128
 #define VVV_MAX_CHANNELS 8
@@ -86,6 +92,7 @@ class MusicTrack;
 static std::vector<SoundTrack> soundTracks;
 static std::vector<MusicTrack> musicTracks;
 
+#ifndef VVV_PLAYDATE
 static FAudio* faudioctx = NULL;
 static FAudioMasteringVoice* masteringvoice = NULL;
 
@@ -729,6 +736,7 @@ end:
 };
 bool MusicTrack::paused = false;
 FAudioSourceVoice* MusicTrack::musicVoice = NULL;
+#endif
 
 musicclass::musicclass(void)
 {
@@ -749,6 +757,91 @@ musicclass::musicclass(void)
     usingmmmmmm = false;
 }
 
+#ifdef VVV_PLAYDATE
+static void add_builtin_track(const char* dir, const PdmLoops& loops, int index, const char* track_name)
+{
+    char id[256];
+    SDL_strlcpy(id, track_name, sizeof(id));
+
+    // Strip "music/" prefix if it exists
+    if (SDL_strncmp(id, "music/", 6) == 0)
+    {
+        SDL_memmove(id, id + 6, SDL_strlen(id) - 5);
+    }
+
+    // Strip file extension if any
+    char* dot = SDL_strrchr(id, '.');
+    if (dot != NULL)
+    {
+        *dot = '\0';
+    }
+
+    musicTracks.push_back(MusicTrack(dir, index, id, loops));
+}
+
+void musicclass::init(void)
+{
+    static const char* const sound_ids[] = {
+        "jump", "jump2", "hurt", "souleyeminijingle", "coin", "save", "crumble",
+        "vanish", "blip", "preteleport", "teleport", "crew1", "crew2", "crew3",
+        "crew4", "crew5", "crew6", "terminal", "gamesaved", "crashing", "blip2",
+        "countdown", "go", "crash", "combine", "newrecord", "trophy", "rescue"
+    };
+
+    SoundTrack::Init();
+    MusicTrack::Init();
+
+    for (size_t i = 0; i < SDL_arraysize(sound_ids); i++)
+    {
+        soundTracks.push_back(SoundTrack(sound_ids[i], false));
+    }
+    vlog_info("Sounds loaded");
+
+    num_mmmmmm_tracks = 0;
+    num_pppppp_tracks = 0;
+
+    // The alternate soundtrack comes first, as in the desktop blob layout
+    mmmmmm = pdm_exists("mmmmmm/0.pda");
+
+    PdmLoops loops;
+    int index = 0;
+
+#define FOREACH_TRACK(dir, track_name) add_builtin_track(dir, loops, index++, track_name);
+
+    if (mmmmmm)
+    {
+        pdm_load_loops(loops, "mmmmmm/loops.txt");
+        TRACK_NAMES("mmmmmm")
+        num_mmmmmm_tracks = musicTracks.size();
+        index = 0;
+    }
+    else
+    {
+        usingmmmmmm = false;
+    }
+
+    pdm_load_loops(loops, "music/loops.txt");
+    TRACK_NAMES("music")
+
+#undef FOREACH_TRACK
+
+    num_pppppp_tracks = musicTracks.size() - num_mmmmmm_tracks;
+    vlog_info("Music tracks ready");
+}
+
+void musicclass::destroy(void)
+{
+    SoundTrack::Destroy();
+    for (size_t i = 0; i < soundTracks.size(); ++i)
+    {
+        soundTracks[i].Dispose();
+    }
+    soundTracks.clear();
+
+    MusicTrack::Destroy();
+    musicTracks.clear();
+}
+#else
 static void make_id_from_filename(char* id, size_t id_size, const char* filename)
 {
     // Create the ID
@@ -1071,6 +1164,7 @@ void musicclass::destroy(void)
     VVV_freefunc(FAudioVoice_DestroyVoice, masteringvoice);
     VVV_freefunc(FAudio_Release, faudioctx);
 }
+#endif
 
 void musicclass::set_music_volume(int volume)
 {

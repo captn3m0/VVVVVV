@@ -20,6 +20,11 @@ extern "C"
 {
 #include <c-hashmap/map.h>
 }
+#ifdef VVV_PLAYDATE
+
+bool PD_AssetExists(const char* path);
+extern "C" void PD_RunDeep(void (*fn)(void*), void* arg);
+#endif
 
 namespace font
 {
@@ -62,6 +67,10 @@ struct Font
     char fallback_key[64];
     uint8_t fallback_idx;
     bool fallback_idx_valid;
+#ifdef VVV_PLAYDATE
+    // True while only NAME.mini.* is loaded: ASCII and the language screen's glyphs
+    bool pd_mini;
+#endif
 };
 
 struct FontContainer
@@ -171,6 +180,15 @@ static Font* fallback_for(const Font* f)
     }
     return &fonts_main.fonts[f->fallback_idx];
 }
+#ifdef VVV_PLAYDATE
+
+static bool pd_font_whole = false;
+static void pd_font_load_whole(Font* f);
+static void pd_font_load_deep(void* f)
+{
+    pd_font_load_whole(static_cast<Font*>(f));
+}
+#endif
 
 static GlyphInfo* find_glyphinfo(const Font* f, const uint32_t codepoint, const Font** f_glyph)
 {
@@ -184,6 +202,23 @@ static GlyphInfo* find_glyphinfo(const Font* f, const uint32_t codepoint, const 
     {
         return glyph;
     }
+#ifdef VVV_PLAYDATE
+
+    if (f->pd_mini)
+    {
+        Font* pd_fallback = fallback_for(f);
+        GlyphInfo* pd_glyph = pd_fallback != NULL ? get_glyphinfo(pd_fallback, codepoint) : NULL;
+        if (pd_glyph == NULL || !glyph_is_valid(pd_glyph))
+        {
+            PD_RunDeep(pd_font_load_deep, const_cast<Font*>(f));
+            glyph = get_glyphinfo(f, codepoint);
+            if (glyph != NULL && glyph_is_valid(glyph))
+            {
+                return glyph;
+            }
+        }
+    }
+#endif
 
     Font* f_fallback = fallback_for(f);
     if (f_fallback != NULL && (glyph = get_glyphinfo(f_fallback, codepoint)) != NULL && glyph_is_valid(glyph))
@@ -279,6 +314,20 @@ static uint8_t load_font(FontContainer* container, const char* name)
     SDL_snprintf(name_xml, sizeof(name_xml), "graphics/%s.fontmeta", name);
     SDL_strlcpy(f->name, name, sizeof(f->name));
     SDL_strlcpy(f->display_name, name, sizeof(f->display_name));
+#ifdef VVV_PLAYDATE
+    f->pd_mini = false;
+    if (container == &fonts_main && !pd_font_whole)
+    {
+        char pd_xml[256];
+        SDL_snprintf(pd_xml, sizeof(pd_xml), "graphics/%s.mini.fontmeta", name);
+        if (PD_AssetExists(pd_xml))
+        {
+            SDL_strlcpy(name_xml, pd_xml, sizeof(name_xml));
+            SDL_snprintf(name_png, sizeof(name_png), "graphics/%s.mini.png", name);
+            f->pd_mini = true;
+        }
+    }
+#endif
 
     f->type = FontType_FONT;
 
@@ -593,6 +642,33 @@ void set_level_font_new(void)
     cl.level_font_name = get_main_font_name(font_idx_level);
     cl.rtl = cl.level_font_name == "font_ar"; // FIXME: make different menu options for choosing LTR/RTL of the same font
 }
+#ifdef VVV_PLAYDATE
+
+void unload_font(Font* f);
+
+static void pd_font_load_whole(Font* f)
+{
+    FontContainer whole = {};
+    pd_font_whole = true;
+    load_font(&whole, f->name);
+    pd_font_whole = false;
+    f->pd_mini = false;
+    if (whole.count == 1 && whole.fonts[0].image != NULL)
+    {
+        Font mini = *f;
+        *f = whole.fonts[0];
+        f->fallback_idx = mini.fallback_idx;
+        f->fallback_idx_valid = mini.fallback_idx_valid;
+        f->pd_mini = false;
+        unload_font(&mini);
+    }
+    else if (whole.count == 1)
+    {
+        unload_font(&whole.fonts[0]);
+    }
+    VVV_free(whole.fonts);
+}
+#endif
 
 static void fill_map_name_idx(FontContainer* container)
 {
@@ -634,6 +710,12 @@ static void load_font_filename(bool is_custom, const char* filename)
     {
         expected_ext_start = SDL_strlen(filename)-9;
     }
+#ifdef VVV_PLAYDATE
+    if (endsWith(filename, ".mini.fontmeta"))
+    {
+        return;
+    }
+#endif
     if (is_fontpng || (endsWith(filename, ".fontmeta") && SDL_strcmp(filename, "font.fontmeta") != 0))
     {
         char font_name[64];

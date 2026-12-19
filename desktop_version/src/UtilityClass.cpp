@@ -110,9 +110,16 @@ glow(0),
 
 std::string UtilityClass::String( int _v )
 {
+#ifdef VVV_PLAYDATE
+    // an ostringstream would link 120 KB of locale code into the binary
+    char buffer[16];
+    SDL_snprintf(buffer, sizeof(buffer), "%d", _v);
+    return buffer;
+#else
     std::ostringstream os;
     os << _v;
     return(os.str());
+#endif
 }
 
 int UtilityClass::Int(const char* str, int fallback /*= 0*/)

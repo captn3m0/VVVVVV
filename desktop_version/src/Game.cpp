@@ -382,7 +382,7 @@ void Game::init(void)
     screenshot_border_timer = 0;
     screenshot_saved_success = false;
 
-#if defined(SDL_PLATFORM_ANDROID) || TARGET_OS_IPHONE
+#if defined(SDL_PLATFORM_ANDROID) || TARGET_OS_IPHONE || defined(VVV_PLAYDATE)
     checkpoint_saving = true;
 #else
     checkpoint_saving = false;
@@ -4899,7 +4899,11 @@ void Game::deserializesettings(tinyxml2::XMLElement* dataNode, struct ScreenSett
 
         if (SDL_strcmp(pKey, "separate_interact") == 0)
         {
+#ifdef VVV_PLAYDATE
+            separate_interact = false;
+#else
             separate_interact = help.Int(pText);
+#endif
         }
 
         if (SDL_strcmp(pKey, "flipButton") == 0)
@@ -6711,7 +6715,32 @@ void Game::returntomenu(enum Menu::MenuName t)
     }
 }
 
+#ifdef VVV_PLAYDATE
+// createmenu needs 8 KB of stack, more than a gameplay frame has on the Playdate OS stack
+extern "C" bool PD_OnSmallStack(void);
+extern "C" void PD_RunDeep(void (*fn)(void*), void* arg);
+struct PdMenuCall { Game* game; enum Menu::MenuName t; bool samemenu; };
+static void pd_createmenu_deep(void* arg)
+{
+    PdMenuCall* call = static_cast<PdMenuCall*>(arg);
+    call->game->pd_createmenu(call->t, call->samemenu);
+}
+
 void Game::createmenu( enum Menu::MenuName t, bool samemenu/*= false*/ )
+{
+    if (PD_OnSmallStack())
+    {
+        PdMenuCall call = {this, t, samemenu};
+        PD_RunDeep(pd_createmenu_deep, &call);
+        return;
+    }
+    pd_createmenu(t, samemenu);
+}
+
+void Game::pd_createmenu( enum Menu::MenuName t, bool samemenu )
+#else
+void Game::createmenu( enum Menu::MenuName t, bool samemenu/*= false*/ )
+#endif
 {
     if (t == Menu::mainmenu && !menutestmode)
     {
@@ -6760,7 +6789,11 @@ void Game::createmenu( enum Menu::MenuName t, bool samemenu/*= false*/ )
         break;
     case Menu::playerworlds:
         option(loc::gettext("play a level"));
+#ifdef VVV_PLAYDATE
+        option("", false);
+#else
         option(loc::gettext("level editor"), !editor_disabled);
+#endif
         if (!editor_disabled)
         {
             option(loc::gettext("open level folder"), FILESYSTEM_openDirectoryEnabled());
@@ -6912,7 +6945,12 @@ void Game::createmenu( enum Menu::MenuName t, bool samemenu/*= false*/ )
         {
                 option(loc::gettext("flip mode"));
         }
+#ifdef VVV_PLAYDATE
+        // no meaning on a Playdate: the entry keeps its index but is not shown
+        option("", false);
+#else
         option(loc::gettext("toggle fps"));
+#endif
         option(loc::gettext("speedrun options"));
         option(loc::gettext("advanced options"));
         option(loc::gettext("clear main game data"));
@@ -6995,9 +7033,18 @@ void Game::createmenu( enum Menu::MenuName t, bool samemenu/*= false*/ )
     }
     case Menu::options:
         option(loc::gettext("gameplay"));
+#ifdef VVV_PLAYDATE
+        option("fps counter");
+#else
         option(loc::gettext("graphics"));
+#endif
         option(loc::gettext("audio"));
+#ifdef VVV_PLAYDATE
+        // no meaning on a Playdate: the entry keeps its index but is not shown
+        option("", false);
+#else
         option(loc::gettext("game pad"));
+#endif
         option(loc::gettext("accessibility"));
         option(loc::gettext("language"), !translator_cutscene_test);
         option(loc::gettext("return"));
@@ -7007,7 +7054,12 @@ void Game::createmenu( enum Menu::MenuName t, bool samemenu/*= false*/ )
     case Menu::speedrunneroptions:
         option(loc::gettext("glitchrunner mode"));
         option(loc::gettext("input delay"));
+#ifdef VVV_PLAYDATE
+        // no meaning on a Playdate: the entry keeps its index but is not shown
+        option("", false);
+#else
         option(loc::gettext("interact button"));
+#endif
         option(loc::gettext("fake load screen"));
         option(loc::gettext("toggle in-game timer"));
         option(loc::gettext("english sprites"));
@@ -7028,8 +7080,14 @@ void Game::createmenu( enum Menu::MenuName t, bool samemenu/*= false*/ )
         break;
     }
     case Menu::advancedoptions:
+#ifdef VVV_PLAYDATE
+        // no meaning on a Playdate: the entry keeps its index but is not shown
+        option("", false);
+        option("", false);
+#else
         option(loc::gettext("unfocus pause"));
         option(loc::gettext("unfocus audio pause"));
+#endif
         option(loc::gettext("room name background"));
         option(loc::gettext("checkpoint saving"));
         option(loc::gettext("return"));
@@ -7525,14 +7583,34 @@ void Game::createmenu( enum Menu::MenuName t, bool samemenu/*= false*/ )
         done_once = true;
         menuspacing = maxspacing;
         menuwidth = 0;
+#ifdef VVV_PLAYDATE
+        for (size_t i = 0, shown = 0; i < menuoptions.size(); i++)
+        {
+            if (menuoptions[i].text[0] == '\0')
+            {
+                continue;
+            }
+            int width = (int) shown++ * menuspacing + font::len(menuoptions[i].print_flags, menuoptions[i].text);
+            if (width > menuwidth)
+                menuwidth = width;
+        }
+#else
         for (size_t i = 0; i < menuoptions.size(); i++)
         {
             int width = i*menuspacing + font::len(menuoptions[i].print_flags, menuoptions[i].text);
             if (width > menuwidth)
                 menuwidth = width;
         }
+#endif
     }
     menuxoff = (320-menuwidth)/2;
+#ifdef VVV_PLAYDATE
+    while (INBOUNDS_VEC(currentmenuoption, menuoptions) && menuoptions[currentmenuoption].text[0] == '\0'
+        && currentmenuoption + 1 < (int) menuoptions.size())
+    {
+        currentmenuoption++;
+    }
+#endif
 }
 
 bool Game::can_unlock_ndm(void)

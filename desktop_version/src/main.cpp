@@ -382,7 +382,17 @@ static void keep_console_open(const bool open_console)
     while (c != '\n' && c != EOF);
 }
 
+#ifdef VVV_PLAYDATE
+SDL_NORETURN void PD_ExitToLauncher(int exit_code);
+extern "C" unsigned pd_fixed_ms;
+extern "C" unsigned pd_render_ms;
+extern "C" unsigned PD_PhaseBegin(int phase);
+extern "C" unsigned PD_PhaseEnd(unsigned start);
+
+int PD_GameInit(int argc, char *argv[])
+#else
 int main(int argc, char *argv[])
+#endif
 {
     char* baseDir = NULL;
     char* assetsPath = NULL;
@@ -853,6 +863,10 @@ int main(int argc, char *argv[])
 
     gamestate_funcs = get_gamestate_funcs(game.gamestate, &num_gamestate_funcs);
     loop_assign_active_funcs();
+#ifdef VVV_PLAYDATE
+
+    return 0;
+#endif
 
 #ifdef SDL_PLATFORM_EMSCRIPTEN
     emscripten_set_main_loop(emscriptenloop, 0, 0);
@@ -909,8 +923,20 @@ static void cleanup(void)
 SDL_NORETURN void VVV_exit(const int exit_code)
 {
     cleanup();
+#ifdef VVV_PLAYDATE
+    PD_ExitToLauncher(exit_code);
+#endif
     exit(exit_code);
 }
+#ifdef VVV_PLAYDATE
+
+void PD_GameFrame(const int steps)
+{
+    timePrev = time_;
+    time_ += (Uint64) game.get_timestep() * steps;
+    deltaloop();
+}
+#endif
 
 static void inline deltaloop(void)
 {
@@ -929,12 +955,22 @@ static void inline deltaloop(void)
             loop_assign_active_funcs();
         }
 
+#ifdef VVV_PLAYDATE
+        accumulator -= timesteplimit;
+#else
         accumulator = SDL_fmodf(accumulator, timesteplimit);
+#endif
 
         /* We are done rendering. */
         graphics.renderfixedpost();
 
+#ifdef VVV_PLAYDATE
+        const unsigned pd_fixed_start = PD_PhaseBegin(1);
         fixedloop();
+        pd_fixed_ms += PD_PhaseEnd(pd_fixed_start);
+#else
+        fixedloop();
+#endif
     }
     const float alpha = game.over30mode ? static_cast<float>(accumulator) / timesteplimit : 1.0f;
     graphics.alpha = alpha;
@@ -957,7 +993,13 @@ static void inline deltaloop(void)
 
             graphics.set_render_target(graphics.gameTexture);
 
+#ifdef VVV_PLAYDATE
+            const unsigned pd_render_start = PD_PhaseBegin(2);
             implfunc->func();
+            pd_render_ms += PD_PhaseEnd(pd_render_start);
+#else
+            implfunc->func();
+#endif
 
             gameScreen.RenderPresent();
         }
