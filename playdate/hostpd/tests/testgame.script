@@ -1,0 +1,20 @@
+# test script
+wait 5
+shot start
+press right 5
+wait 3
+shot moved
+down down
+wait 4
+up down
+crank 90
+wait 1
+crankby 30
+menu "Sound"
+menu "Mode"
+menu "Mode" 0
+menu "Reset"
+log going on
+wait 10
+shot end
+quit
