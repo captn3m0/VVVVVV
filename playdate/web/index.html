@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VVVVVV for Playdate: add your copy of the game</title>
+<style>
+    :root { color-scheme: light dark; }
+    body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.5rem; margin-bottom: 0.25rem; }
+    .drop { display: block; border: 2px dashed currentColor; border-radius: 8px; padding: 1.5rem; text-align: center; margin: 1.5rem 0; cursor: pointer; }
+    .drop input { display: block; margin: 0.75rem auto 0; }
+    .drop.over { background: color-mix(in srgb, currentColor 10%, transparent); }
+    progress { width: 100%; height: 1rem; }
+    #status { min-height: 1.5rem; font-variant-numeric: tabular-nums; }
+    #result a { display: inline-block; padding: 0.6rem 1rem; border: 2px solid currentColor; border-radius: 8px; font-weight: 600; text-decoration: none; color: inherit; }
+    .error { color: #c0262d; }
+    small { opacity: 0.75; }
+</style>
+</head>
+<body>
+<h1>VVVVVV for Playdate</h1>
+<p>This unofficial port ships without the game's graphics, music and levels. Give this page your own copy of VVVVVV and it builds the complete <code>VVVVVV.pdx</code> for you.</p>
+<p><small>Either the zip you downloaded for Windows, macOS or Linux, or just the <code>data.zip</code> that sits next to the game's executable. Everything happens in this browser tab: your file is not uploaded anywhere.</small></p>
+
+<label class="drop" id="drop">
+    <strong>Choose the game's zip or data.zip</strong>, or drop it here
+    <input type="file" id="file" accept=".zip,application/zip">
+</label>
+<progress id="bar" value="0" max="1" hidden></progress>
+<p id="status" role="status"></p>
+<p id="result"></p>
+<p><small>To install: upload the downloaded zip at play.date/account/sideload, or unzip it and copy the <code>VVVVVV.pdx</code> folder into <code>Games</code> with the Playdate in data disk mode. Converting takes under a minute. Works in current Chrome, Edge and Firefox, and in Safari 18.4 or newer.</small></p>
+
+<script type="module">
+import {inject, browserDecode} from "./inject.js";
+
+const status = document.getElementById("status"), bar = document.getElementById("bar"), result = document.getElementById("result");
+const drop = document.getElementById("drop"), file = document.getElementById("file");
+const STEPS = 67;
+
+async function run(data) {
+    result.textContent = "";
+    status.className = "";
+    bar.hidden = false;
+    bar.value = 0;
+    let done = 0;
+    try {
+        if (!new Audio().canPlayType('audio/ogg; codecs="vorbis"')) {
+            throw new Error("this browser cannot decode the game's Ogg Vorbis music. Use a current Chrome, Edge or Firefox, or Safari 18.4 or newer");
+        }
+        status.textContent = "Fetching the port…";
+        const embedded = document.getElementById("base-zip");
+        const base = embedded ? Uint8Array.from(atob(embedded.textContent.trim()), c => c.charCodeAt(0)) : new Uint8Array(await (await fetch("base.zip")).arrayBuffer());
+        const started = performance.now();
+        const bundle = await inject(new Uint8Array(await data.arrayBuffer()), base, browserDecode, name => {
+            bar.value = Math.min(1, ++done / STEPS);
+            status.textContent = name === "packing" ? "Packing the bundle…" : `Converting ${name}`;
+        });
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(bundle);
+        link.download = "VVVVVV.pdx.zip";
+        link.textContent = `Download VVVVVV.pdx.zip (${(bundle.size / 1048576).toFixed(1)} MB)`;
+        result.append(link);
+        bar.value = 1;
+        status.textContent = `Done in ${Math.round((performance.now() - started) / 1000)} s.`;
+        document.body.dataset.done = String(bundle.size);
+    } catch (error) {
+        bar.hidden = true;
+        status.className = "error";
+        status.textContent = `Could not build the bundle: ${error.message}`;
+        document.body.dataset.done = "error";
+    }
+}
+
+file.addEventListener("change", () => file.files[0] && run(file.files[0]));
+drop.addEventListener("dragover", event => { event.preventDefault(); drop.classList.add("over"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+drop.addEventListener("drop", event => { event.preventDefault(); drop.classList.remove("over"); event.dataTransfer.files[0] && run(event.dataTransfer.files[0]); });
+
+// ?data=URL fetches the archive instead, for testing the page without a file dialog
+const preset = new URLSearchParams(location.search).get("data");
+if (preset) fetch(preset).then(response => response.blob()).then(run);
+</script>
+<script>
+    if (location.protocol === "file:" && !document.getElementById("base-zip")) {
+        document.getElementById("status").innerHTML = 'Opened from disk, this page cannot load its script. Open <a href="vvvvvv-playdate.html">vvvvvv-playdate.html</a> in this folder instead (<code>make web</code> writes it), or serve the folder over http.';
+        document.getElementById("file").disabled = true;
+    }
+</script>
+</body>
+</html>
