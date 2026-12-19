@@ -1,0 +1,15 @@
+# speed: the map screen
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+log phase room_before_map
+wait 30
+press b 3
+wait 25
+shot map
+log phase map
+wait 200

@@ -1,0 +1,11 @@
+# speed: a plain room, standing still, then walking
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+shot room
+log phase room_idle
+wait 200

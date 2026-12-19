@@ -1,0 +1,14 @@
+# speed: walk right through several room boundaries
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+shot start
+log phase walk
+down right
+wait 400
+up right
+shot end

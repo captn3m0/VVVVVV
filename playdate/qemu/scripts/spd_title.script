@@ -1,0 +1,4 @@
+# speed: title screen idle (menus seed has settings, so boot goes straight to the title)
+wait 100
+log phase title
+wait 300

@@ -1,0 +1,20 @@
+# memory: start entry 0 of the player level list and print heap peaks between labels
+wait 150
+press a 3
+wait 22
+press down 3
+wait 12
+press a 3
+wait 22
+press a 3
+wait 22
+heap list_open
+heap before_load
+press a 3
+wait 100
+heap level_loading
+wait 200
+shot level
+heap level_loaded
+wait 120
+heap level_steady
