@@ -1,0 +1,5 @@
+card.png: launcher card made by tools/make_card.py from the VVVVVV hero image by Erika on SteamGridDB
+(https://www.steamgriddb.com/hero/113739), which redraws the room Endless Cavern from the developer's 2009 screenshot
+(https://distractionware.com/blog/images/2009/july/vvvvvv_jul15_1.png). The backdrop is left black and the name uses the
+title V sprite from the game sprites.png.
+card-highlighted/ and icon.png come from the same tool: the name leaves, the Captain flips; the icon is one title V.
