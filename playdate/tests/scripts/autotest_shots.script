@@ -1,0 +1,12 @@
+# plays the seeded autotest.txt through the game's own runner; each capture must equal the frame hostpd shows
+wait 2
+wait 61
+sameshot lang_menu
+sameshot lang_menu_again
+shot lang_menu
+wait 14
+sameshot title
+shot title
+wait 14
+sameshot main_menu
+shot main_menu

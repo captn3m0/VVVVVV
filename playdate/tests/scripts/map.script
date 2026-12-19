@@ -1,0 +1,44 @@
+# map screen: open with B, visit each tab with right, save from the save tab, close
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+shot room
+press b 3
+wait 25
+shot tab_map
+press right 3
+wait 20
+shot tab_crew
+press right 3
+wait 20
+shot tab_stats
+press right 3
+wait 20
+shot tab_save
+press a 3
+wait 20
+shot save_prompt
+press a 3
+wait 30
+shot save_done
+press right 3
+wait 20
+shot tab_quit
+press left 3
+wait 10
+press left 3
+wait 10
+press left 3
+wait 10
+press left 3
+wait 10
+press left 3
+wait 15
+shot back_to_map
+press b 3
+wait 25
+shot closed

@@ -1,0 +1,23 @@
+# language with a cutscene text box open, seed flip: the box is re-translated in place
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+press b 3
+wait 40
+shot 01_textbox_english
+menu "language" 10
+wait 6
+shot 02_textbox_french
+menu "language" 13
+wait 6
+shot 03_textbox_japanese
+menu "language" 4
+wait 6
+shot 04_textbox_english_again
+press a 3
+wait 30
+shot 05_after_dismiss_next_box

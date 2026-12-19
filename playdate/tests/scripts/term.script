@@ -1,0 +1,30 @@
+# terminals and teleporters: continue from a crafted save in a room with both, read the terminal, teleport
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 20
+shot save_choice
+press a 3
+wait 90
+shot room
+press right 12
+wait 15
+shot beside_terminal
+press b 3
+wait 40
+shot terminal_text1
+press a 3
+wait 30
+shot terminal_text2
+press a 3
+wait 30
+shot terminal_text3
+press a 3
+wait 30
+shot terminal_text4
+press a 3
+wait 30
+shot terminal_closed

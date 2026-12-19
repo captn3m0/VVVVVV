@@ -1,0 +1,29 @@
+# no death mode: play modes, no death mode, with cutscenes disabled
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot play_modes
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot nodeath_prompt
+press a 3
+wait 60
+shot nodeath_start
+wait 100
+shot nodeath_room
+press right 30
+wait 20
+shot nodeath_walked
+quit

@@ -1,0 +1,64 @@
+# language item on the title screen, seed menus: system menu changes the language, the menu is rebuilt, then back to English
+wait 150
+shot 01_title_screen_english
+menuimage 02_menu_image_title_card
+press a 3
+wait 15
+shot 03_main_menu_english
+menu "language" 10
+wait 6
+shot 04_main_menu_fr
+menuimage 05_menu_image_title_card_after_fr
+menu "language" 13
+wait 6
+shot 06_main_menu_ja
+menu "language" 4
+wait 6
+shot 07_main_menu_english_again
+press down 3
+wait 8
+press down 3
+wait 8
+press a 3
+wait 15
+shot 08_options_menu
+# the game's own language screen picks Catalan (list index 1, cursor wraps); the system menu item must follow
+press down 3
+wait 8
+press down 3
+wait 8
+press down 3
+wait 8
+press down 3
+wait 8
+press a 3
+wait 20
+shot 09_game_language_screen
+press down 3
+wait 6
+press down 3
+wait 6
+press down 3
+wait 6
+press down 3
+wait 6
+press down 3
+wait 6
+press down 3
+wait 6
+press down 3
+wait 6
+press down 3
+wait 6
+press down 3
+wait 6
+press down 3
+wait 6
+shot 10_cursor_on_catalan
+press a 3
+wait 20
+shot 11_back_in_options_catalan
+menu "language"
+wait 6
+shot 12_item_followed_next_language_welsh
+menuimage 13_menu_image_title_card_welsh

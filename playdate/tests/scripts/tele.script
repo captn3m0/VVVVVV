@@ -1,0 +1,22 @@
+# teleporter: continue from a quicksave standing in the teleporter, open its menu, choose a destination, arrive
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+shot in_teleporter
+press b 3
+wait 20
+shot teleport_menu
+press right 3
+wait 10
+shot teleport_menu_right
+press b 3
+wait 20
+shot teleporting
+wait 60
+shot arrived
+wait 60
+shot arrived_settled

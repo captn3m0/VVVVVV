@@ -1,0 +1,21 @@
+# sound: continue into a room with a trinket, collect it, flip, then die; read the [snd] lines
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press a 3
+wait 100
+shot room
+down right
+wait 15
+up right
+wait 5
+down left
+wait 15
+up left
+wait 20
+shot after
+press a 3
+wait 20
+shot flipped

@@ -1,0 +1,447 @@
+# languages: ja, ko, zh, ar, ru, then en; main menu, options, in-game terminal text box in each
+wait 150
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press right 3
+wait 12
+press up 3
+wait 12
+press up 3
+wait 12
+press up 3
+wait 12
+press up 3
+wait 12
+shot ja_langlist
+press a 3
+wait 30
+shot ja_options
+press b 3
+wait 25
+shot ja_main
+press up 3
+wait 8
+press up 3
+wait 8
+press a 3
+wait 22
+press a 3
+wait 22
+wait 90
+shot ja_game
+press b 3
+wait 40
+shot ja_textbox
+press a 3
+wait 30
+shot ja_textbox2
+press a 3
+wait 30
+press a 3
+wait 30
+press a 3
+wait 30
+menu "pause menu"
+wait 25
+shot ja_pause
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot ja_quit_confirm
+press down 3
+wait 12
+press a 3
+wait 22
+wait 120
+shot ja_title
+press b 3
+wait 25
+heap ja
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+shot ko_langlist
+press a 3
+wait 30
+shot ko_options
+press b 3
+wait 25
+shot ko_main
+press up 3
+wait 8
+press up 3
+wait 8
+press a 3
+wait 22
+press a 3
+wait 22
+wait 90
+shot ko_game
+press b 3
+wait 40
+shot ko_textbox
+press a 3
+wait 30
+shot ko_textbox2
+press a 3
+wait 30
+press a 3
+wait 30
+press a 3
+wait 30
+menu "pause menu"
+wait 25
+shot ko_pause
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot ko_quit_confirm
+press down 3
+wait 12
+press a 3
+wait 22
+wait 120
+shot ko_title
+press b 3
+wait 25
+heap ko
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+shot zh_langlist
+press a 3
+wait 30
+shot zh_options
+press b 3
+wait 25
+shot zh_main
+press up 3
+wait 8
+press up 3
+wait 8
+press a 3
+wait 22
+press a 3
+wait 22
+wait 90
+shot zh_game
+press b 3
+wait 40
+shot zh_textbox
+press a 3
+wait 30
+shot zh_textbox2
+press a 3
+wait 30
+press a 3
+wait 30
+press a 3
+wait 30
+menu "pause menu"
+wait 25
+shot zh_pause
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot zh_quit_confirm
+press down 3
+wait 12
+press a 3
+wait 22
+wait 120
+shot zh_title
+press b 3
+wait 25
+heap zh
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press left 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+shot ar_langlist
+press a 3
+wait 30
+shot ar_options
+press b 3
+wait 25
+shot ar_main
+press up 3
+wait 8
+press up 3
+wait 8
+press a 3
+wait 22
+press a 3
+wait 22
+wait 90
+shot ar_game
+press b 3
+wait 40
+shot ar_textbox
+press a 3
+wait 30
+shot ar_textbox2
+press a 3
+wait 30
+press a 3
+wait 30
+press a 3
+wait 30
+menu "pause menu"
+wait 25
+shot ar_pause
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot ar_quit_confirm
+press down 3
+wait 12
+press a 3
+wait 22
+wait 120
+shot ar_title
+press b 3
+wait 25
+heap ar
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press right 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+shot ru_langlist
+press a 3
+wait 30
+shot ru_options
+press b 3
+wait 25
+shot ru_main
+press up 3
+wait 8
+press up 3
+wait 8
+press a 3
+wait 22
+press a 3
+wait 22
+wait 90
+shot ru_game
+press b 3
+wait 40
+shot ru_textbox
+press a 3
+wait 30
+shot ru_textbox2
+press a 3
+wait 30
+press a 3
+wait 30
+press a 3
+wait 30
+menu "pause menu"
+wait 25
+shot ru_pause
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot ru_quit_confirm
+press down 3
+wait 12
+press a 3
+wait 22
+wait 120
+shot ru_title
+press b 3
+wait 25
+heap ru
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press left 3
+wait 12
+press up 3
+wait 12
+press up 3
+wait 12
+shot en_langlist
+press a 3
+wait 30
+shot en_options
+press b 3
+wait 25
+shot en_main
+press up 3
+wait 8
+press up 3
+wait 8
+press a 3
+wait 22
+press a 3
+wait 22
+wait 90
+shot en_game
+press b 3
+wait 40
+shot en_textbox
+press a 3
+wait 30
+shot en_textbox2
+press a 3
+wait 30
+press a 3
+wait 30
+press a 3
+wait 30
+menu "pause menu"
+wait 25
+shot en_pause
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot en_quit_confirm
+press down 3
+wait 12
+press a 3
+wait 22
+wait 120
+shot en_title
+press b 3
+wait 25
+heap en
+quit

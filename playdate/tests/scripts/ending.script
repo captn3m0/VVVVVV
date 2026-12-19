@@ -1,0 +1,248 @@
+# end of the game: teleport with the gamecomplete script pending, ending cutscene, credits, back to the title
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press a 3
+wait 22
+wait 100
+shot start
+press b 3
+wait 40
+shot teleporting
+press a 3
+wait 247
+shot t01
+press a 3
+wait 247
+shot t02
+press a 3
+wait 247
+shot t03
+press a 3
+wait 247
+shot t04
+heap t04
+press a 3
+wait 247
+shot t05
+press a 3
+wait 247
+shot t06
+press a 3
+wait 247
+shot t07
+press a 3
+wait 247
+shot t08
+heap t08
+press a 3
+wait 247
+shot t09
+press a 3
+wait 247
+shot t10
+press a 3
+wait 247
+shot t11
+press a 3
+wait 247
+shot t12
+heap t12
+press a 3
+wait 247
+shot t13
+press a 3
+wait 247
+shot t14
+press a 3
+wait 247
+shot t15
+press a 3
+wait 247
+shot t16
+heap t16
+press a 3
+wait 247
+shot t17
+press a 3
+wait 247
+shot t18
+press a 3
+wait 247
+shot t19
+press a 3
+wait 247
+shot t20
+heap t20
+press a 3
+wait 247
+shot t21
+press a 3
+wait 247
+shot t22
+press a 3
+wait 247
+shot t23
+press a 3
+wait 247
+shot t24
+heap t24
+press a 3
+wait 247
+shot t25
+press a 3
+wait 247
+shot t26
+press a 3
+wait 247
+shot t27
+press a 3
+wait 247
+shot t28
+heap t28
+press a 3
+wait 247
+shot t29
+press a 3
+wait 247
+shot t30
+press a 3
+wait 247
+shot t31
+press a 3
+wait 247
+shot t32
+heap t32
+press a 3
+wait 247
+shot t33
+press a 3
+wait 247
+shot t34
+press a 3
+wait 247
+shot t35
+press a 3
+wait 247
+shot t36
+heap t36
+press a 3
+wait 247
+shot t37
+press a 3
+wait 247
+shot t38
+press a 3
+wait 247
+shot t39
+press a 3
+wait 247
+shot t40
+heap t40
+press a 3
+wait 247
+shot t41
+press a 3
+wait 247
+shot t42
+press a 3
+wait 247
+shot t43
+press a 3
+wait 247
+shot t44
+heap t44
+press a 3
+wait 247
+shot t45
+press a 3
+wait 247
+shot t46
+press a 3
+wait 247
+shot t47
+press a 3
+wait 247
+shot t48
+heap t48
+press a 3
+wait 247
+shot t49
+press a 3
+wait 247
+shot t50
+press a 3
+wait 247
+shot t51
+press a 3
+wait 247
+shot t52
+heap t52
+press a 3
+wait 247
+shot t53
+press a 3
+wait 247
+shot t54
+press a 3
+wait 247
+shot t55
+press a 3
+wait 247
+shot t56
+heap t56
+press a 3
+wait 247
+shot t57
+press a 3
+wait 247
+shot t58
+press a 3
+wait 247
+shot t59
+press a 3
+wait 247
+shot t60
+heap t60
+press a 3
+wait 247
+shot t61
+press a 3
+wait 247
+shot t62
+press a 3
+wait 247
+shot t63
+press a 3
+wait 247
+shot t64
+heap t64
+press a 3
+wait 247
+shot t65
+press a 3
+wait 247
+shot t66
+press a 3
+wait 247
+shot t67
+press a 3
+wait 247
+shot t68
+heap t68
+press a 3
+wait 247
+shot t69
+press a 3
+wait 247
+shot t70
+press a 3
+wait 247
+shot t71
+press a 3
+wait 247
+shot t72
+heap t72
+quit

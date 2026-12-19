@@ -1,0 +1,30 @@
+# time trial: Space Station 1 from play modes, countdown, play a few seconds
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot play_modes
+press a 3
+wait 22
+shot trials_list
+press a 3
+wait 30
+shot trial_confirm
+press a 3
+wait 60
+shot trial_countdown
+wait 200
+shot trial_playing
+press right 30
+wait 20
+shot trial_walked
+wait 60
+shot trial_later
+quit

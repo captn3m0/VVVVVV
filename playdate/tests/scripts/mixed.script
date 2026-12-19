@@ -1,0 +1,430 @@
+# long mixed session: teleports to many rooms, deaths, map tabs, pause menu, a player level, then continue again
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press a 3
+wait 22
+wait 100
+heap start
+shot start
+press b 3
+wait 30
+press right 3
+wait 8
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room01
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause01
+menu "pause menu"
+wait 25
+press b 3
+wait 30
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room02
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause02
+menu "pause menu"
+wait 25
+press b 3
+wait 30
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room03
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause03
+menu "pause menu"
+wait 25
+press b 3
+wait 30
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room04
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause04
+menu "pause menu"
+wait 25
+heap mix04
+press b 3
+wait 30
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room05
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause05
+menu "pause menu"
+wait 25
+press b 3
+wait 30
+press right 3
+wait 8
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room06
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause06
+menu "pause menu"
+wait 25
+press b 3
+wait 30
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room07
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause07
+menu "pause menu"
+wait 25
+press b 3
+wait 30
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room08
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause08
+menu "pause menu"
+wait 25
+heap mix08
+press b 3
+wait 30
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room09
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause09
+menu "pause menu"
+wait 25
+press b 3
+wait 30
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room10
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause10
+menu "pause menu"
+wait 25
+press b 3
+wait 30
+press right 3
+wait 8
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room11
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause11
+menu "pause menu"
+wait 25
+press b 3
+wait 30
+press right 3
+wait 8
+press right 3
+wait 8
+press right 3
+wait 8
+press b 3
+wait 40
+wait 120
+shot room12
+press left 15
+wait 5
+press a 3
+wait 15
+menu "respawn"
+wait 50
+press b 3
+wait 25
+press right 3
+wait 15
+press right 3
+wait 15
+press b 3
+wait 25
+menu "pause menu"
+wait 25
+shot pause12
+menu "pause menu"
+wait 25
+heap mix12
+menu "pause menu"
+wait 25
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+press a 3
+wait 22
+wait 150
+heap quit1
+press b 3
+wait 25
+press up 3
+wait 8
+# the levels menu
+press down 3
+wait 12
+press a 3
+wait 22
+press a 3
+wait 22
+press a 3
+wait 60
+wait 120
+heap level
+shot level
+menu "pause menu"
+wait 25
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 25
+press down 3
+wait 12
+press a 3
+wait 22
+wait 150
+heap quit2
+shot end
+quit

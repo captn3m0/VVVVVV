@@ -1,0 +1,213 @@
+# menus from the main menu: every submenu entered, each option toggled once, then back
+wait 150
+press a 3
+wait 15
+shot main_menu
+press down 3
+wait 8
+press down 3
+wait 8
+press a 3
+wait 15
+shot options
+press a 3
+wait 15
+shot gameplay_opts
+press a 3
+wait 15
+shot speedrun_opts
+press a 3
+wait 15
+shot glitchrunner_list
+press b 3
+wait 15
+shot glitchrunner_back
+press down 3
+wait 8
+press a 3
+wait 15
+shot input_delay
+press down 3
+wait 8
+press a 3
+wait 15
+shot fake_load
+press down 3
+wait 8
+press a 3
+wait 15
+shot ingame_timer
+press down 3
+wait 8
+press a 3
+wait 15
+shot english_sprites
+press down 3
+wait 8
+press a 3
+wait 15
+shot speedrun_return
+press down 3
+wait 8
+press a 3
+wait 15
+shot advanced_opts
+press a 3
+wait 15
+shot room_bg
+press down 3
+wait 8
+press a 3
+wait 15
+shot checkpoint_saving
+press down 3
+wait 8
+press a 3
+wait 15
+shot advanced_return
+press down 3
+wait 8
+press a 3
+wait 15
+shot clear_main_confirm
+press b 3
+wait 15
+shot clear_main_declined
+press down 3
+wait 8
+press a 3
+wait 15
+shot clear_custom_confirm
+press b 3
+wait 15
+shot clear_custom_declined
+press down 3
+wait 8
+press a 3
+wait 15
+shot gameplay_return
+press down 3
+wait 8
+press a 3
+wait 15
+shot graphics_blocked
+press down 3
+wait 8
+press a 3
+wait 15
+shot audio_opts
+press a 3
+wait 15
+shot music_vol
+press right 3
+wait 8
+press right 3
+wait 8
+shot music_vol_changed
+press a 3
+wait 15
+press down 3
+wait 8
+press a 3
+wait 15
+shot sound_vol
+press left 3
+wait 8
+shot sound_vol_changed
+press a 3
+wait 15
+press down 3
+wait 8
+press a 3
+wait 15
+shot audio_return
+press down 3
+wait 8
+press a 3
+wait 15
+shot accessibility_opts
+shot acc_first
+press a 3
+wait 15
+shot unlock_modes_menu
+press b 3
+wait 15
+shot unlock_modes_back
+press down 3
+wait 8
+press a 3
+wait 15
+shot invincibility_confirm
+press a 3
+wait 15
+shot invincibility_menu
+press b 3
+wait 15
+press down 3
+wait 8
+press a 3
+wait 15
+shot slowdown_menu
+press b 3
+wait 15
+press down 3
+wait 8
+press a 3
+wait 15
+shot anim_bg
+press down 3
+wait 8
+press a 3
+wait 15
+shot screen_fx
+press down 3
+wait 8
+press a 3
+wait 15
+shot text_outline
+press down 3
+wait 8
+press a 3
+wait 15
+shot accessibility_return
+press down 3
+wait 8
+press a 3
+wait 15
+shot language_menu
+press b 3
+wait 15
+shot language_back
+press down 3
+wait 8
+press a 3
+wait 15
+shot options_return_main
+press down 3
+wait 8
+press a 3
+wait 15
+shot credits1
+press a 3
+wait 10
+shot credits2
+press a 3
+wait 10
+shot credits3
+press a 3
+wait 10
+shot credits4
+press a 3
+wait 10
+shot credits5
+press a 3
+wait 10
+shot credits6
+press a 3
+wait 10
+shot credits7
+press a 3
+wait 10
+shot credits8
+shot credits_end
+quit

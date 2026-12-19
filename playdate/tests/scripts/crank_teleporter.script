@@ -1,0 +1,22 @@
+# crank stepping through the teleporter destination list, seed crank_tele
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+press b 3
+wait 25
+shot 01_teleporter_list
+crank 0
+wait 3
+crankby 45
+wait 15
+shot 02_clockwise_next_destination
+crankby 45
+wait 15
+shot 03_next_again
+crankby -45
+wait 15
+shot 04_anticlockwise_previous

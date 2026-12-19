@@ -1,0 +1,127 @@
+# player levels: list, scroll, page, start a level, play its first room, back to the menu, start another
+wait 150
+press a 3
+wait 22
+press down 3
+wait 12
+press a 3
+wait 22
+press a 3
+wait 22
+shot list_p1
+heap list_open
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+shot list_scrolled
+press up 3
+wait 8
+press up 3
+wait 8
+press up 3
+wait 8
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot list_page2
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+shot page2_end
+press a 3
+wait 22
+shot list_page3
+press down 3
+wait 12
+press a 3
+wait 22
+shot list_page1_again
+heap page_wrap
+press a 3
+wait 60
+shot level1_start
+wait 120
+shot level1_room
+heap level1_loaded
+press right 20
+wait 10
+shot level1_walked
+menu "pause menu"
+wait 25
+shot level1_pause
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 25
+shot level1_quit_confirm
+press down 3
+wait 12
+press a 3
+wait 22
+wait 150
+shot after_quit
+heap after_level1
+# second level: the list again, pick the third level
+shot menu_after_quit
+press up 3
+wait 8
+press up 3
+wait 8
+press a 3
+wait 60
+shot level2_start
+wait 120
+shot level2_room
+heap level2_loaded
+press right 20
+wait 10
+shot level2_walked
+menu "pause menu"
+wait 25
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 25
+press down 3
+wait 12
+press a 3
+wait 22
+wait 150
+shot after_quit2
+heap after_level2
+quit

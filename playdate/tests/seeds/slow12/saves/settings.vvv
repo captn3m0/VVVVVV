@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Settings>
+    <Data>
+        <fullscreen>1</fullscreen>
+        <stretch>2</stretch>
+        <useLinearFilter>0</useLinearFilter>
+        <window_display>0</window_display>
+        <window_width>320</window_width>
+        <window_height>240</window_height>
+        <noflashingmode>0</noflashingmode>
+        <colourblindmode>0</colourblindmode>
+        <setflipmode>0</setflipmode>
+        <invincibility>0</invincibility>
+        <slowdown>12</slowdown>
+        <advanced_smoothing>0</advanced_smoothing>
+        <usingmmmmmm>0</usingmmmmmm>
+        <ghostsenabled>0</ghostsenabled>
+        <coords0>0</coords0>
+        <skipfakeload>0</skipfakeload>
+        <disablepause>0</disablepause>
+        <disableaudiopause>0</disableaudiopause>
+        <notextoutline>0</notextoutline>
+        <translucentroomname>0</translucentroomname>
+        <over30mode>0</over30mode>
+        <inputdelay>0</inputdelay>
+        <glitchrunnermode></glitchrunnermode>
+        <showingametimer>0</showingametimer>
+        <vsync>1</vsync>
+        <musicvolume>256</musicvolume>
+        <soundvolume>256</soundvolume>
+        <separate_interact>0</separate_interact>
+        <controllerSensitivity>2</controllerSensitivity>
+        <lang>en</lang>
+        <lang_set>2</lang_set>
+        <english_sprites>0</english_sprites>
+        <new_level_font></new_level_font>
+        <roomname_translator>0</roomname_translator>
+        <checkpoint_saving>1</checkpoint_saving>
+        <flipButton>0</flipButton>
+        <enterButton>3</enterButton>
+        <escButton>1</escButton>
+        <restartButton>10</restartButton>
+        <interactButton>2</interactButton>
+    </Data>
+</Settings>

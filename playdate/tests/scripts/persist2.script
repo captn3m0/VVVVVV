@@ -1,0 +1,22 @@
+# persistence run 2: reuse the data dir, use continue, check the room and time
+wait 1
+wait 70
+shot title
+press a 3
+wait 10
+shot main_menu
+press a 3
+wait 20
+shot play_menu
+press a 3
+wait 30
+shot continue_screen
+press a 3
+wait 60
+shot continued_room
+down right
+wait 20
+up right
+wait 10
+shot continued_walk
+quit
