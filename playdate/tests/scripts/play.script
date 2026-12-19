@@ -1,0 +1,160 @@
+# gameplay: walk, flip, spikes and respawn, map, pause menu, quit to title (run on an empty data dir)
+wait 1
+shot loading_screen
+wait 2
+shot preloader
+wait 61
+shot lang_menu
+press a 3
+wait 10
+shot title
+press a 3
+wait 10
+shot main_menu
+press a 3
+wait 120
+shot cutscene_start
+press a 3
+wait 25
+shot cutscene_textbox
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+shot arrived_text
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+wait 60
+shot first_room
+down right
+wait 14
+shot walking
+wait 14
+up right
+wait 10
+shot conundrum
+press a 3
+wait 6
+shot flip_mid
+wait 20
+shot flip_ceiling
+down right
+wait 70
+up right
+press a 3
+wait 25
+shot flip_far_side
+down right
+wait 8
+up right
+wait 20
+shot solitude_text
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 40
+shot solitude_free
+down right
+wait 20
+up right
+wait 20
+shot checkpoint_touched
+down left
+wait 60
+up left
+wait 5
+shot back_in_conundrum
+down left
+wait 6
+shot death_1
+wait 4
+shot death_2
+wait 4
+shot death_3
+wait 4
+shot death_4
+wait 4
+shot death_5
+wait 4
+shot death_6
+wait 4
+shot death_7
+wait 4
+shot death_8
+wait 4
+up left
+wait 4
+shot death_9
+wait 10
+shot death_10
+wait 30
+shot respawned
+press b 3
+wait 20
+shot map_open
+press b 3
+wait 20
+shot map_closed
+menu "pause menu"
+wait 20
+shot pause_screen
+menu "pause menu"
+wait 20
+shot pause_return
+menu "pause menu"
+wait 20
+press down 3
+wait 6
+press down 3
+wait 6
+shot pause_quit_selected
+press a 3
+wait 20
+shot quit_confirm
+press down 3
+wait 6
+press a 3
+wait 90
+shot quit_to_title
+wait 60
+shot title_again
+press a 3
+wait 20
+shot main_menu_again
+quit

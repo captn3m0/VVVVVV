@@ -1,0 +1,45 @@
+# hysteresis, seed crank_conundrum: wiggling 10 degrees either side of horizontal never flips
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+crank 180
+wait 5
+crank 0
+wait 25
+shot 01_crank_up_on_ceiling
+crank 80
+wait 3
+crank 100
+wait 3
+crank 80
+wait 3
+crank 100
+wait 3
+crank 80
+wait 3
+crank 100
+wait 12
+shot 02_after_wiggle_at_90_still_ceiling
+crank 170
+wait 25
+shot 03_decisive_down_on_floor
+crank 260
+wait 3
+crank 280
+wait 3
+crank 260
+wait 3
+crank 280
+wait 3
+crank 260
+wait 3
+crank 280
+wait 12
+shot 04_after_wiggle_at_270_still_floor
+crank 350
+wait 25
+shot 05_decisive_up_on_ceiling

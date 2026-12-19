@@ -1,0 +1,20 @@
+# flip mode, seed crank_conundrum_flip: picture upside down, crank up must make the player fall up on screen
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+shot 01_flipmode_start
+crank 180
+wait 5
+crank 0
+wait 25
+shot 02_crank_up_stays_at_visible_top
+crank 180
+wait 25
+shot 03_crank_down_falls_to_visible_bottom
+crank 0
+wait 25
+shot 04_crank_up_back_to_visible_top

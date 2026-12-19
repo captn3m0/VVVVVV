@@ -1,0 +1,39 @@
+# crank gravity, seed crank_conundrum: crossing up flips up, crossing down flips back, matching gravity never flips
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+shot 01_floor_docked
+crank 0
+wait 10
+shot 02_undocked_crank_up_no_crossing
+crank 180
+wait 10
+shot 03_crossed_down_gravity_already_down
+crank 0
+wait 25
+shot 04_crossed_up_flipped_to_ceiling
+crank 180
+wait 25
+shot 05_crossed_down_flipped_to_floor
+# A and the crank take turns: A up, crank up (already up), crank down, A up again
+press a 3
+wait 25
+shot 06_a_flipped_up
+crank 0
+wait 25
+shot 07_crank_up_while_already_up
+crank 180
+wait 25
+shot 08_crank_down_flipped_to_floor
+press a 3
+wait 25
+shot 09_a_flipped_up_again_crank_low
+wait 20
+shot 10_still_up_crank_not_fighting
+press a 3
+wait 25
+shot 11_a_flipped_down

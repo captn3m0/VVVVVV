@@ -1,0 +1,10 @@
+# system menu picture during play: map, marker, room name, offset printed by playghost
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+shot 01_room
+menuimage 02_menu_image

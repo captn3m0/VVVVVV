@@ -1,0 +1,22 @@
+# secret lab from the play menu
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press down 3
+wait 12
+press a 3
+wait 22
+wait 90
+shot lab
+press right 30
+wait 20
+shot lab_walked
+press a 3
+wait 30
+shot lab_flipped
+press b 3
+wait 30
+shot lab_map
+quit

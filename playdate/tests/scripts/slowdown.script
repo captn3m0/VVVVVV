@@ -1,0 +1,12 @@
+# slowdown: start the game from settings with the chosen speed; the log shows the display refresh rate
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press a 3
+wait 100
+shot game
+press right 20
+wait 10
+shot walked

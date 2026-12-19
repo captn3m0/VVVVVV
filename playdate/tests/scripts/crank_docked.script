@@ -1,0 +1,26 @@
+# docked crank does nothing; undocking on the other side re-latches without a flip, seed crank_conundrum
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+wait 10
+shot 01_docked_on_floor
+crank 180
+wait 5
+crank 0
+wait 25
+shot 02_undocked_crank_up_ceiling
+dock
+wait 10
+crank 180
+wait 25
+shot 03_redocked_then_undocked_low_still_ceiling
+crank 0
+wait 25
+shot 04_crank_up_gravity_matches_no_flip
+crank 180
+wait 25
+shot 05_crank_down_floor

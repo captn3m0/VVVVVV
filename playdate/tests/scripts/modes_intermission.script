@@ -1,0 +1,33 @@
+# intermission replay: play modes, intermissions, replay 1
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot play_modes
+press down 3
+wait 12
+press a 3
+wait 22
+shot intermissions
+press a 3
+wait 30
+shot intermission_charselect
+press a 3
+wait 60
+shot intermission_start
+wait 200
+shot intermission_playing
+press a 3
+wait 40
+shot intermission_a
+press right 30
+wait 20
+shot intermission_walked
+quit

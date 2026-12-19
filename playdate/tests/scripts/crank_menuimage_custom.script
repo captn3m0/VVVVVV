@@ -1,0 +1,15 @@
+# system menu picture inside a player-made level
+wait 150
+press a 3
+wait 22
+press down 3
+wait 12
+press a 3
+wait 22
+press a 3
+wait 22
+press a 3
+wait 60
+wait 120
+shot 01_custom_level_room
+menuimage 02_menu_image_custom_level

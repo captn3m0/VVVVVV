@@ -1,0 +1,108 @@
+# device events: lock/unlock and respawn in gameplay, in the opening cutscene and in a menu
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press a 3
+wait 22
+wait 150
+shot cutscene
+log lock in cutscene
+lock
+wait 60
+shot cutscene_locked
+unlock
+wait 60
+shot cutscene_unlocked
+log respawn in cutscene
+menu "respawn"
+wait 40
+shot cutscene_respawn
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+wait 120
+shot first_room
+log lock in play
+lock
+wait 60
+press right 20
+wait 5
+shot play_locked
+unlock
+wait 30
+shot play_unlocked
+press right 20
+wait 5
+shot play_walked
+log respawn in play
+menu "respawn"
+wait 60
+shot play_respawn
+lowpower
+wait 20
+unlock
+wait 20
+shot after_lowpower
+menu "pause menu"
+wait 25
+shot pause
+log respawn in pause menu
+menu "respawn"
+wait 40
+shot pause_respawn
+log lock in pause menu
+lock
+wait 30
+unlock
+wait 30
+shot pause_after_lock
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+press a 3
+wait 22
+wait 150
+shot title_menu
+log lock and respawn in title menus
+lock
+wait 30
+unlock
+wait 30
+menu "respawn"
+wait 30
+menu "pause menu"
+wait 30
+shot title_after_events
+quit

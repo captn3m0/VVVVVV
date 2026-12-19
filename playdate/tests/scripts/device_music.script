@@ -1,0 +1,54 @@
+# device events with music playing: lock/unlock in play, in a terminal text box, respawn in play and in a text box
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press a 3
+wait 22
+wait 120
+shot room
+log lock in play
+lock
+wait 60
+shot play_locked
+unlock
+wait 60
+shot play_unlocked
+press right 8
+wait 5
+shot play_walked_after_unlock
+log lock in terminal text
+press b 3
+wait 40
+shot text_open
+lock
+wait 60
+unlock
+wait 60
+shot text_after_unlock
+press a 3
+wait 30
+shot text_advanced
+log respawn in text
+menu "respawn"
+wait 60
+shot text_respawn
+log respawn in play
+menu "respawn"
+wait 80
+shot play_respawn
+log lowpower
+lowpower
+wait 30
+unlock
+wait 30
+log menu pause+lock
+menu "pause menu"
+wait 25
+lock
+wait 30
+unlock
+wait 30
+shot pause_after_lock
+quit

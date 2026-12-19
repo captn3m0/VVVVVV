@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Save>
+    <!-- Save file -->
+    <Data>
+        <worldmap>1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,</worldmap>
+        <flags>0,0,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,</flags>
+        <crewstats>1,1,1,1,1,1,</crewstats>
+        <collect>0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,</collect>
+        <savex>210</savex>
+        <savey>100</savey>
+        <saverx>108</saverx>
+        <savery>111</savery>
+        <savegc>0</savegc>
+        <savedir>1</savedir>
+        <savepoint>0</savepoint>
+        <trinkets>0</trinkets>
+        <currentsong>1</currentsong>
+        <showtargets>0</showtargets>
+        <teleportscript></teleportscript>
+        <companion>0</companion>
+        <lastsaved>0</lastsaved>
+        <supercrewmate>0</supercrewmate>
+        <scmprogress>0</scmprogress>
+        <frames>0</frames>
+        <seconds>30</seconds>
+        <minutes>5</minutes>
+        <hours>0</hours>
+        <deathcounts>3</deathcounts>
+        <totalflips>10</totalflips>
+        <hardestroom>Welcome Aboard</hardestroom>
+        <hardestroomdeaths>0</hardestroomdeaths>
+        <hardestroom_x>13</hardestroom_x>
+        <hardestroom_y>5</hardestroom_y>
+        <hardestroom_specialname>0</hardestroom_specialname>
+        <hardestroom_finalstretch>0</hardestroom_finalstretch>
+        <finalmode>0</finalmode>
+        <finalstretch>0</finalstretch>
+        <summary>Crafted, 5:30</summary>
+    </Data>
+</Save>

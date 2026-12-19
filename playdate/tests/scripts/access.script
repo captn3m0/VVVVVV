@@ -1,0 +1,103 @@
+# accessibility: invincibility, the three slowdown speeds, animated backgrounds (colour-blind), screen effects, text outline
+wait 150
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+press a 3
+wait 22
+shot graphics_blocked
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot acc_menu
+press down 3
+wait 12
+press a 3
+wait 22
+shot invinc_confirm
+press down 3
+wait 12
+press a 3
+wait 22
+shot invinc_on
+press down 3
+wait 12
+press a 3
+wait 22
+shot slowdown_menu
+log slowdown 80
+press down 3
+wait 12
+press a 3
+wait 22
+shot slow_80
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+log slowdown 60
+shot slow_60
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+log slowdown 40
+shot slow_40
+# back to normal speed would be the first entry; leave it at 40 for the in-game check
+press down 3
+wait 12
+press a 3
+wait 22
+shot colourblind_toggled
+press down 3
+wait 12
+press a 3
+wait 22
+shot screen_fx_toggled
+press down 3
+wait 12
+press a 3
+wait 22
+shot text_outline_off
+press down 3
+wait 12
+press a 3
+wait 25
+press b 3
+wait 15
+press up 3
+wait 8
+press up 3
+wait 8
+press a 3
+wait 22
+press a 3
+wait 22
+wait 100
+shot game_room
+press b 3
+wait 40
+shot textbox_no_outline
+wait 100
+shot textbox_later
+quit

@@ -1,0 +1,51 @@
+# flip mode from play modes: continue into the terminal room, check the picture and a text box are flipped
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+press down 3
+wait 12
+press down 3
+wait 12
+press down 3
+wait 12
+press a 3
+wait 22
+shot flip_set
+press b 3
+wait 15
+press up 3
+wait 8
+press up 3
+wait 8
+shot play_menu
+press a 3
+wait 22
+wait 100
+shot flip_room
+press b 3
+wait 40
+shot flip_textbox
+press a 3
+wait 30
+shot flip_textbox2
+press a 3
+wait 30
+press a 3
+wait 30
+press a 3
+wait 30
+press right 10
+wait 10
+shot flip_walked
+press a 3
+wait 25
+shot flip_flipped
+quit

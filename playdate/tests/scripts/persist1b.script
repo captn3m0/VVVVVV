@@ -1,0 +1,100 @@
+# persistence run 1b: touch a checkpoint and stop with no quit (checkpoint save alone)
+wait 1
+shot loading_screen
+wait 2
+shot preloader
+wait 61
+shot lang_menu
+press a 3
+wait 10
+shot title
+press a 3
+wait 10
+shot main_menu
+press a 3
+wait 120
+shot cutscene_start
+press a 3
+wait 25
+shot cutscene_textbox
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+shot arrived_text
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+wait 60
+shot first_room
+down right
+wait 14
+shot walking
+wait 14
+up right
+wait 10
+shot conundrum
+press a 3
+wait 6
+shot flip_mid
+wait 20
+shot flip_ceiling
+down right
+wait 70
+up right
+press a 3
+wait 25
+shot flip_far_side
+down right
+wait 8
+up right
+wait 20
+shot solitude_text
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 25
+press a 3
+wait 40
+shot solitude_free
+down right
+wait 20
+up right
+wait 20
+shot checkpoint_touched
+wait 20
+shot checkpoint_settled
+quit

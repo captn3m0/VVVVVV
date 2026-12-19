@@ -1,0 +1,78 @@
+# play menu (play modes, time trials, intermissions), levels menu, quit prompt
+wait 150
+press a 3
+wait 15
+press down 3
+wait 8
+press a 3
+wait 15
+shot levels_menu
+press b 3
+wait 20
+shot after_back_from_editor
+# play menu
+press up 3
+wait 8
+press a 3
+wait 15
+shot play_menu
+press down 3
+wait 8
+press down 3
+wait 8
+press a 3
+wait 15
+shot play_modes
+press a 3
+wait 15
+shot time_trials
+press b 3
+wait 15
+press down 3
+wait 8
+press a 3
+wait 15
+shot intermissions
+press b 3
+wait 15
+press down 3
+wait 8
+press a 3
+wait 15
+shot no_death_confirm
+press b 3
+wait 15
+press down 3
+wait 8
+press a 3
+wait 15
+shot flip_mode_toggled
+press down 3
+wait 8
+shot play_modes_bottom
+press a 3
+wait 15
+shot playmodes_return
+press b 3
+wait 15
+shot play_menu_back
+press b 3
+wait 15
+shot main_back
+press down 3
+wait 8
+press down 3
+wait 8
+press down 3
+wait 8
+press down 3
+wait 8
+press a 3
+wait 15
+shot quit_prompt
+press down 3
+wait 8
+press a 3
+wait 20
+shot quit_declined
+quit

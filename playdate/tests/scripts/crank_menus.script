@@ -1,0 +1,30 @@
+# crank stepping in the title menus, seed menus: 45 degrees is one step, clockwise next
+wait 150
+press a 3
+wait 15
+shot 01_main_menu_first_option
+crank 0
+wait 3
+crankby 40
+wait 10
+shot 02_40_degrees_no_step
+crankby 10
+wait 10
+shot 03_50_degrees_one_step_down
+crankby 45
+wait 10
+shot 04_another_step_down
+crankby -45
+wait 10
+shot 05_anticlockwise_one_step_up
+crankby 45
+crankby 45
+wait 1
+crankby 45
+wait 1
+crankby 45
+wait 30
+shot 06_fast_spin_four_steps_queued
+crankby -360
+wait 60
+shot 07_full_anticlockwise_turn_capped_at_eight_steps

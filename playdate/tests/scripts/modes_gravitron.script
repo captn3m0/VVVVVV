@@ -1,0 +1,22 @@
+# super gravitron: continue from a save placed in its room, play a few seconds
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press a 3
+wait 22
+wait 100
+shot grav_room
+wait 200
+shot grav_countdown
+wait 200
+shot grav_play1
+wait 200
+shot grav_play2
+press left 20
+wait 10
+shot grav_moved
+wait 300
+shot grav_later
+quit

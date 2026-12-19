@@ -1,0 +1,48 @@
+# pause screen: return, options, each options submenu reached from the pause screen
+wait 150
+press a 3
+wait 22
+press a 3
+wait 22
+press a 3
+wait 22
+wait 100
+shot game
+menu "pause menu"
+wait 25
+shot pause
+press down 3
+wait 12
+press a 3
+wait 22
+shot pause_options
+press a 3
+wait 22
+shot p_gameplay
+press b 3
+wait 15
+press down 3
+wait 12
+press a 3
+wait 22
+shot p_graphics_blocked
+press down 3
+wait 12
+press a 3
+wait 22
+shot p_audio
+press b 3
+wait 15
+press down 3
+wait 12
+press a 3
+wait 22
+shot p_access
+press b 3
+wait 15
+press down 3
+wait 12
+press a 3
+wait 22
+shot p_language
+quit

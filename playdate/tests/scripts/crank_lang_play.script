@@ -1,0 +1,22 @@
+# language during play, seed crank_conundrum: room name, the map picture, and back to English
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+shot 01_play_english
+menuimage 02_menu_image_english
+menu "language" 10
+wait 6
+shot 03_play_french
+menuimage 04_menu_image_french
+menu "language" 13
+wait 6
+shot 05_play_japanese
+menuimage 06_menu_image_japanese
+menu "language" 4
+wait 6
+shot 07_play_english_again
+menuimage 08_menu_image_english_again

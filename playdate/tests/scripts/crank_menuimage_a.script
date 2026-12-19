@@ -1,0 +1,17 @@
+# system menu picture during play: map, marker, room name, offset printed by playghost
+wait 150
+press a 3
+wait 15
+press a 3
+wait 15
+press a 3
+wait 90
+shot 01_room
+menuimage 02_menu_image
+# walk left into the next room, which becomes explored, and take the picture again
+down left
+wait 80
+up left
+wait 30
+shot 03_next_room
+menuimage 04_menu_image_two_rooms_explored
