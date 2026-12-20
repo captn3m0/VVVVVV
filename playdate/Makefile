@@ -82,16 +82,15 @@ $(eval $(call obj_rule,dev,$(B)/dev/sdk/setup.c.o,$(SETUP_SRC),$(CSTD_PORT),-w))
 
 DIRS := $(foreach t,sim dev,$(B)/$(t) $(B)/$(t)/game $(B)/$(t)/third $(B)/$(t)/port) $(B)/dev/sdk
 
-.PHONY: all help data sim device assets pdx pdx-sim web release run hostpd check test test-arm size clean FORCE check-sdk check-arm check-qemu
+.PHONY: all help data sim device assets pdx pdx-sim release run hostpd check test test-arm size clean FORCE check-sdk check-arm check-qemu
 .DELETE_ON_ERROR:
 
 all: pdx
 
 help:
-	@echo 'targets: pdx (default) pdx-sim sim device data assets web release run hostpd check test test-arm size clean'
+	@echo 'targets: pdx (default) pdx-sim sim device data assets release run hostpd check test test-arm size clean'
 	@echo 'data: downloads the Make and Play data.zip to $(MP_ZIP) and checks its SHA-256; skipped when DATA_ZIP names your own copy'
 	@echo 'release: zips the device bundle, game data included, into $$(B)/release for attaching to a release by hand; nothing is uploaded'
-	@echo 'web: writes web/base.zip, the bundle without anything made from data.zip, for the page in web/ that adds a user'"'"'s own data.zip'
 	@echo 'check: quick smoke test; test: hostpd tests, gfx, images, fs, music, reload, then every scripted scenario (stops at first failure)'
 	@echo 'test-arm: device object code under qemu-system-arm; every scenario must pass and match native frames except menus_main and modes_lab'
 	@echo 'run: starts the Simulator from the first SDK with a writable Disk/Data (see tools/pick_sdk.sh; SIM_SDK= overrides)'
@@ -181,9 +180,6 @@ $(B)/.bundle-sim: $(SIM_SO) $(ASTAMP) $(LICENSES) Source/pdxinfo | check-sdk
 
 pdx: $(B)/.bundle-full
 pdx-sim: $(B)/.bundle-sim
-
-web: pdx
-	uv run python -I tools/make_web_base.py $(PDX) "$(DATA_ZIP)" web/base.zip
 
 release: pdx
 	uv run python -I tools/make_release.py $(PDX) $(B)/release

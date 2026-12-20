@@ -34,7 +34,7 @@ make test-arm   # the device code under QEMU (needs qemu-system-arm)
 ```
 
 Other targets: `data` (download it), `assets` (convert `data.zip` into `build/assets`), `sim`,
-`device`, `check`, `size`, `clean`, `release`, `web` (`web/README.md`); `make Q=` shows commands.
+`device`, `check`, `size`, `clean`, `release`; `make Q=` shows commands. The landing page is on the `gh-pages` branch.
 
 `make run` prints the SDK it chose and starts that Simulator. It takes the
 first of `SIM_SDK`, `$PLAYDATE_SDK_PATH`, `/opt/playdate-sdk` and
@@ -125,8 +125,8 @@ Left out or inert:
 - Warp Zone background stripes do not show.
 - Not checked in the real Simulator or on a device: how the system draws 25
   language labels, the controls card font, real crank input, music pause
-  and resume, and the default 22.05 kHz mono music by ear. Only about 8
-  rooms were played through.
+  and resume, and the default 22.05 kHz mono music by ear. The TAS (see
+  `TODO.md`) replays on a device in sync up to Game Complete.
 
 ## For developers
 
