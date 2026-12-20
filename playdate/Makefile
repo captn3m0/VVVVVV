@@ -1,5 +1,8 @@
 SDK        ?= $(PLAYDATE_SDK_PATH)
-DATA_ZIP   ?= data.zip
+MP_ZIP     := makeandplay/data.zip
+MP_URL     := https://thelettervsixtim.es/makeandplay/data.zip
+MP_SHA256  := c767809594f6472da9f56136e76657e38640d584164a46112250ac6293ecc0ea
+DATA_ZIP   ?= $(MP_ZIP)
 OPT        ?= -O2
 OPT_pd_gfx ?= -O3
 ARM        ?= arm-none-eabi
@@ -79,13 +82,14 @@ $(eval $(call obj_rule,dev,$(B)/dev/sdk/setup.c.o,$(SETUP_SRC),$(CSTD_PORT),-w))
 
 DIRS := $(foreach t,sim dev,$(B)/$(t) $(B)/$(t)/game $(B)/$(t)/third $(B)/$(t)/port) $(B)/dev/sdk
 
-.PHONY: all help sim device assets pdx pdx-sim web release run playghost check test test-arm size clean FORCE check-sdk check-arm check-qemu
+.PHONY: all help data sim device assets pdx pdx-sim web release run playghost check test test-arm size clean FORCE check-sdk check-arm check-qemu
 .DELETE_ON_ERROR:
 
 all: pdx
 
 help:
-	@echo 'targets: pdx (default) pdx-sim sim device assets web release run playghost check test test-arm size clean'
+	@echo 'targets: pdx (default) pdx-sim sim device data assets web release run playghost check test test-arm size clean'
+	@echo 'data: downloads the Make and Play data.zip to $(MP_ZIP) and checks its SHA-256; skipped when DATA_ZIP names your own copy'
 	@echo 'release: zips the device bundle, game data included, into $$(B)/release for attaching to a release by hand; nothing is uploaded'
 	@echo 'web: writes web/base.zip, the bundle without anything made from data.zip, for the page in web/ that adds a user'"'"'s own data.zip'
 	@echo 'check: quick smoke test; test: playghost tests, gfx, images, fs, music, reload, then every scripted scenario (stops at first failure)'
@@ -108,7 +112,20 @@ check-arm:
 
 sim: $(SIM_SO)
 device: $(DEV_ELF)
+data: $(DATA_ZIP)
 assets: $(ASTAMP)
+
+$(MP_ZIP):
+	@mkdir -p $(dir $@)
+	@echo "  fetch $(MP_URL)"
+	$(Q)curl -fL# --retry 3 -o $@.tmp "$(MP_URL)"
+	$(Q)uv run python -I -c 'import hashlib, sys; h = hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest(); sys.exit(None if h == sys.argv[2] else f"{sys.argv[1]}: SHA-256 {h}, expected {sys.argv[2]}")' $@.tmp $(MP_SHA256) || { rm -f $@.tmp; exit 1; }
+	$(Q)mv $@.tmp $@
+
+ifneq ($(DATA_ZIP),$(MP_ZIP))
+$(DATA_ZIP):
+	@echo "data zip not found: $@; leave DATA_ZIP unset to use the Make and Play data.zip"; exit 1
+endif
 
 $(SIM_SO): $(sim_OBJS) $(B)/sim/flags | check-sdk
 	@echo "  link $@"
@@ -129,8 +146,7 @@ $(B)/assets.args: FORCE
 	@mkdir -p $(B)
 	$(Q)echo '$(ASSET_ARGS)' | cmp -s - $@ || echo '$(ASSET_ARGS)' > $@
 
-$(ASTAMP): $(wildcard $(DATA_ZIP)) tools/build_assets.py $(B)/assets.args $(wildcard art/* art/*/*)
-	@test -f "$(DATA_ZIP)" || { echo "data zip not found: put VVVVVV's data.zip at playdate/data.zip or pass DATA_ZIP=/path/to/data.zip"; exit 1; }
+$(ASTAMP): $(DATA_ZIP) tools/build_assets.py $(B)/assets.args $(wildcard art/* art/*/*)
 	uv run tools/build_assets.py --data-zip "$(DATA_ZIP)" --out $(ASSETS) --jobs $(JOBS) $(ASSET_ARGS)
 	@touch $@
 
