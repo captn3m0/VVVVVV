@@ -43,13 +43,13 @@ both files from the device. `tools/shots_png.py` keeps the frames 1-bit at
 400x240 and colours them dark `#312f28` and light `#b1afa8`, close to the
 Playdate's screen; the page scales them up with `image-rendering: pixelated`.
 It also blanks the port's fps counter, drawn in the black border at the top
-left. Against the same frames under hostpd, after that blanking, `09` to
+left. Against the same frames under playghost, after that blanking, `09` to
 `12` are identical and `01` to `08` differ by 4 to 28,468 pixels inside the
 game's picture: `01` is shifted by screen shake and `05` shows another
 teleporter animation frame. The game state stays in sync throughout.
 
-To choose other frames, replay the movie under hostpd with `--shot-every`
+To choose other frames, replay the movie under playghost with `--shot-every`
 (`tools/tas_run.sh MOVIE --shot-every 10` writes `build/tas-run/shots`). A
-`wait` total of N - 2 captures hostpd frame N. The same `autotest.txt` in
-the hostpd data folder gives the same `.pbm` files, so a script can be
+`wait` total of N - 2 captures playghost frame N. The same `autotest.txt` in
+the playghost data folder gives the same `.pbm` files, so a script can be
 checked in seconds before it goes to the device.
