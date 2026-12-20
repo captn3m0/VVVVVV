@@ -1,0 +1,25 @@
+# playghost frames of the 20-trinket TAS for the gh-pages screenshots (tools/tas_device.sh with AUTOTEST=tools/shots.script)
+wait 298
+shot 01-ship
+wait 2150
+shot 02-conveying
+wait 860
+shot 03-trinket
+wait 1840
+shot 04-brass
+wait 860
+shot 05-energize
+wait 4200
+shot 06-teleporter
+wait 1410
+shot 07-lab
+wait 2520
+shot 08-warp-zone
+wait 1560
+shot 09-gravitron
+wait 4410
+shot 10-crewmate
+wait 1510
+shot 11-level-complete
+wait 1190
+shot 12-game-complete

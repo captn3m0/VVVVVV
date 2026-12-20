@@ -1,5 +1,5 @@
 #!/bin/bash
-# Plays a libTAS movie on a connected Playdate and prints how long the device took: [FRAMES=n] [PDTEST=words] [NOINSTALL=1 (keep the installed build)] [TAS_SAVES=dir] tools/tas_device.sh MOVIE [MINUTES]
+# Plays a libTAS movie on a connected Playdate and prints how long the device took: [FRAMES=n] [PDTEST=words] [NOINSTALL=1 (keep the installed build)] [TAS_SAVES=dir] [AUTOTEST=script (its shots go to $B/tas-device-shots)] tools/tas_device.sh MOVIE [MINUTES]
 set -eu
 cd "$(dirname "$0")/.."
 B=${B:-build}
@@ -12,9 +12,13 @@ out=$B/tas-device-console.txt
 [ -f "$B/VVVVVV.pdx/pdex.bin" ] || { echo "$B/VVVVVV.pdx has no device binary: run make pdx"; exit 2; }
 
 restore() {
-    tools/device.sh disk >/dev/null || { echo "could not remount: saves stay in $D/saves.user, tas.txt stays in place"; return; }
+    tools/device.sh disk >/dev/null || { echo "could not remount: saves stay in $D/saves.user, tas.txt and autotest.txt stay in place"; return; }
     cp "$D/vvvvvv.log" "$B/tas-device.log" 2>/dev/null || true
-    rm -f "$D/tas.txt" "$G/pdtest.txt"
+    rm -f "$D/tas.txt" "$G/pdtest.txt" "$D/autotest.txt"
+    if [ -d "$D/shots" ]; then
+        rm -rf "$B/tas-device-shots"
+        cp -r "$D/shots" "$B/tas-device-shots" && rm -rf "$D/shots"
+    fi
     if [ -d "$D/saves.user" ]; then
         rm -rf "$D/saves"
         mv "$D/saves.user" "$D/saves"
@@ -29,7 +33,9 @@ if [ -z "${NOINSTALL:-}" ]; then
     cp -r "$B/VVVVVV.pdx/graphics/." "$G/graphics/"
 fi
 rm -f "$G/pdtest.txt" "$D/autotest.txt" "$D/pdtest.count"
+rm -rf "$D/shots"
 [ -z "${PDTEST:-}" ] || echo "$PDTEST" > "$G/pdtest.txt"
+[ -z "${AUTOTEST:-}" ] || cp "$AUTOTEST" "$D/autotest.txt"
 if [ ! -d "$D/saves.user" ] && [ -d "$D/saves" ]; then
     mv "$D/saves" "$D/saves.user"
 fi
