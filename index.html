@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="An unofficial, non-commercial port of Terry Cavanagh's VVVVVV to the Playdate, built from the game's open source code.">
+<title>VVVVVV for Playdate</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.4/css/blades.min.css" integrity="sha384-arAg3uM2rg81OkQVk83+ZlaSmPQvDeFyawqOyknZ1+qaSTDBCpVipaod++5sWPgs" crossorigin="anonymous">
+<style>
+  #screens { max-width: 848px; margin-inline: auto; }
+  .track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: 1rem;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 2px solid var(--pico-primary); outline-offset: 4px; }
+  .track > figure { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
+  .lcd { padding: clamp(8px, 3vw, 24px); border-radius: 1rem; background: #1d1c18; }
+  .lcd img { display: block; width: 100%; height: auto; image-rendering: crisp-edges; image-rendering: pixelated; }
+  .track figcaption { padding-top: 0.75rem; text-align: center; }
+  .controls { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-top: 0.5rem; }
+  .controls > button { margin: 0; padding: 0.35rem 0.9rem; }
+  .dots { display: flex; flex-wrap: wrap; justify-content: center; }
+  .dots button {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+  .dots button::before {
+    content: "";
+    display: block;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin: auto;
+    border-radius: 50%;
+    background: var(--pico-muted-border-color);
+  }
+  .dots button[aria-current="true"]::before { background: var(--pico-primary); }
+  #screens > p { margin-top: 1rem; text-align: center; }
+  header nav a { white-space: nowrap; }
+  header nav ul:last-child { flex-wrap: wrap; justify-content: flex-end; }
+  @media (max-width: 576px) {
+    .controls { gap: 0.25rem; }
+    .dots { flex-wrap: nowrap; }
+    .dots button { width: 1.1rem; }
+    .dots button::before { width: 0.5rem; height: 0.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .track { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<header class="container">
+  <nav>
+    <ul><li><strong>VVVVVV for Playdate</strong></li></ul>
+    <ul>
+      <li><a href="https://github.com/captn3m0/VVVVVV/tree/playdate/playdate">Source</a></li>
+      <li><a href="https://github.com/captn3m0/VVVVVV/releases/latest/VVVVVV.pdx.zip">Download</a></li>
+    </ul>
+  </nav>
+  <hgroup>
+    <p>An unofficial, non-commercial port of Terry Cavanagh's VVVVVV, built from the game's open source code. This is a faithful port of the original source code, and thus contains everything - all languages, levels, accessibility settings, and even speedrun settings. Gets to about 25-30 FPS on the device.</p>
+    <p>Disclaimer: Ported with heavy assistance using LLMs (Claude Fable/Opus). Roughly a 9000 line patch on the 75k LOC codebase.</p>
+
+    <a href="https://github.com/captn3m0/VVVVVV/releases/download/latest/VVVVVV.pdx.zip"><img src="playdate-badge.png" alt="Download VVVVVV for Playdate" width="164" height="49" style="vertical-align:middle"></a>
+  </p>
+  </hgroup>
+</header>
+
+<main class="container">
+  <section id="screens" aria-roledescription="carousel" aria-label="Screenshots from a Playdate">
+    <div class="track" tabindex="0" aria-label="Screenshots; the arrow keys move between them">
+      <figure>
+        <div class="lcd"><img src="shots/01-ship.png" width="400" height="240" alt="Captain Viridian and four crewmates aboard the ship, drawn in dithered black and white."></div>
+        <figcaption>The ship</figcaption>
+      </figure>
+      <figure>
+        <div class="lcd"><img src="shots/02-conveying.png" width="400" height="240" loading="lazy" alt="The Captain falls upward through a room of conveyor belts and checkpoints."></div>
+        <figcaption>Conveying a New Idea</figcaption>
+      </figure>
+      <figure>
+        <div class="lcd"><img src="shots/03-trinket.png" width="400" height="240" loading="lazy" alt="A message reads: Congratulations! You have found a shiny trinket! Three out of Twenty."></div>
+        <figcaption>A shiny trinket</figcaption>
+      </figure>
+      <figure>
+        <div class="lcd"><img src="shots/04-brass.png" width="400" height="240" loading="lazy" alt="The Captain walks between four patrolling enemies."></div>
+        <figcaption>Brass Sent Us Under The Top</figcaption>
+      </figure>
+      <figure>
+        <div class="lcd"><img src="shots/05-energize.png" width="400" height="240" loading="lazy" alt="Two crew figures beside a large round teleporter set into a dithered wall."></div>
+        <figcaption>Energize</figcaption>
+      </figure>
+      <figure>
+        <div class="lcd"><img src="shots/06-teleporter.png" width="400" height="240" loading="lazy" alt="A teleporter with the messages Game Saved and Press A to Teleport."></div>
+        <figcaption>A teleporter</figcaption>
+      </figure>
+      <figure>
+        <div class="lcd"><img src="shots/07-lab.png" width="400" height="240" loading="lazy" alt="The Captain runs along a ceiling lined with spikes, above enemies drifting through thin outlined walls."></div>
+        <figcaption>The Laboratory</figcaption>
+      </figure>
+      <figure>
+        <div class="lcd"><img src="shots/08-warp-zone.png" width="400" height="240" loading="lazy" alt="The Captain reaches a lost crewmate beside a pattern of nested squares."></div>
+        <figcaption>It's Not Easy Being Green</figcaption>
+      </figure>
+      <figure>
+        <div class="lcd"><img src="shots/09-gravitron.png" width="400" height="240" loading="lazy" alt="The Captain bounces between two lines while squares fly past; 41.93 seconds remain."></div>
+        <figcaption>The Gravitron</figcaption>
+      </figure>
+      <figure>
+        <div class="lcd"><img src="shots/10-crewmate.png" width="400" height="240" loading="lazy" alt="A text box over the map reads: If YOU can find a teleporter anywhere nearby, you should be able to teleport back to me!"></div>
+        <figcaption>A message over the map</figcaption>
+      </figure>
+      <figure>
+        <div class="lcd"><img src="shots/11-level-complete.png" width="400" height="240" loading="lazy" alt="Level Complete! You have rescued a crew member!"></div>
+        <figcaption>Level complete</figcaption>
+      </figure>
+      <figure>
+        <div class="lcd"><img src="shots/12-game-complete.png" width="400" height="240" loading="lazy" alt="Game Complete! All Crew Members Rescued! Trinkets Found: Twenty. Game Time: 12:33.63. Total Flips: 950."></div>
+        <figcaption>Game complete</figcaption>
+      </figure>
+    </div>
+    <div class="controls" hidden>
+      <button type="button" class="secondary outline" data-step="-1" aria-label="Previous screenshot">&larr;</button>
+      <div class="dots"></div>
+      <button type="button" class="secondary outline" data-step="1" aria-label="Next screenshot">&rarr;</button>
+    </div>
+    <p><small>Screenshots above are from <a href="https://tasvideos.org/7575S">Elomavi's 20-trinket run from TASVideos</a> as it was replayed on the device.</small></p>
+  </section>
+
+</main>
+
+<footer class="container">
+  <p><small>VVVVVV is a commercial game by Terry Cavanagh, with music by Magnus P&aring;lsson. If you enjoy it, please consider buying a copy at <a href="https://thelettervsixtim.es">thelettervsixtim.es</a>.</small></p>
+  <p><small>This is an altered version, not the original software. It is based on the VVVVVV source code, &copy; 2010-2020 Terry Cavanagh, under the <a href="https://github.com/TerryCavanagh/VVVVVV/blob/master/LICENSE.md">VVVVVV Source Code License</a> and its <a href="https://github.com/TerryCavanagh/VVVVVV/blob/master/License%20exceptions.md">exception</a> for non-commercial ports to platforms without an official build. It is not affiliated with Terry Cavanagh or Panic; Styled with <a href="https://blades.dev">Blades CSS</a>.</small></p>
+</footer>
+
+<script>
+  const track = document.querySelector(".track");
+  const slides = Array.from(track.children);
+  const dots = document.querySelector(".dots");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  let current = 0;
+
+  function show(index) {
+    current = (index + slides.length) % slides.length;
+    track.scrollTo({ left: current * track.clientWidth, behavior: still.matches ? "auto" : "smooth" });
+  }
+
+  function mark() {
+    current = Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth));
+    Array.from(dots.children).forEach((dot, i) => dot.setAttribute("aria-current", String(i === current)));
+  }
+
+  slides.forEach((slide, i) => {
+    slide.setAttribute("aria-roledescription", "slide");
+    slide.setAttribute("aria-label", `${i + 1} of ${slides.length}`);
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Screenshot ${i + 1}: ${slide.querySelector("figcaption").textContent}`);
+    dot.addEventListener("click", () => show(i));
+    dots.append(dot);
+  });
+
+  document.querySelectorAll("[data-step]").forEach((button) => {
+    button.addEventListener("click", () => show(current + Number(button.dataset.step)));
+  });
+
+  track.addEventListener("keydown", (event) => {
+    const target = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: slides.length - 1 }[event.key];
+    if (target !== undefined) {
+      event.preventDefault();
+      show(target);
+    }
+  });
+
+  track.addEventListener("scroll", mark, { passive: true });
+  document.querySelector(".controls").hidden = false;
+  mark();
+</script>
+</body>
+</html>
