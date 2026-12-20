@@ -16,3 +16,6 @@
 [submodule "third_party/SheenBidi"]
 	path = third_party/SheenBidi
 	url = https://github.com/Tehreer/SheenBidi
+[submodule "playdate/playghost"]
+	path = playdate/playghost
+	url = https://github.com/captn3m0/playghost
