@@ -1,7 +1,7 @@
 # VVVVVV for Playdate
 
 An unofficial port of VVVVVV to the Playdate, built from this repository's
-source with no SDL library and your own copy of the game's `data.zip`. Both
+source with no SDL library and the Make and Play edition's `data.zip`. Both
 the simulator and device binaries build. The game has been run in the
 Playdate Simulator and a headless harness, and the device object code has
 been run under QEMU (see "For developers"). On a physical Playdate (OS
@@ -14,10 +14,11 @@ been run under QEMU (see "For developers"). On a physical Playdate (OS
 - For the device build, the ARM toolchain (`arm-none-eabi-g++` in `PATH`).
   Without it, `make pdx-sim` builds a simulator-only bundle.
 - `uv` (runs `tools/build_assets.py`), `ffmpeg` and `ffprobe`, `gcc`/`g++`.
-- VVVVVV's `data.zip`, from your copy of the game, at `playdate/data.zip`
-  or as `DATA_ZIP=/path/to/data.zip`. It is not committed. `make release`
-  zips the bundle, data included, for a release: `License exceptions.md`
-  lets a non-commercial port to a platform with no official build do that.
+- `curl`: make downloads the free Make and Play `data.zip`, the one the Haiku
+  port packages, to `makeandplay/data.zip` and checks its SHA-256 (not
+  committed); `DATA_ZIP=/path/to/data.zip` uses your own copy. `make release`
+  zips the bundle, data included: `License exceptions.md` lets a
+  non-commercial port to a platform with no official build do that.
 
 ## Building and running
 
@@ -32,7 +33,7 @@ make test       # every native test below, stopping at the first failure
 make test-arm   # the device code under QEMU (needs qemu-system-arm)
 ```
 
-Other targets: `assets` (convert `data.zip` into `build/assets`), `sim`,
+Other targets: `data` (download it), `assets` (convert `data.zip` into `build/assets`), `sim`,
 `device`, `check`, `size`, `clean`, `release`, `web` (`web/README.md`); `make Q=` shows commands.
 
 `make run` prints the SDK it chose and starts that Simulator. It takes the
